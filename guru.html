@@ -729,13 +729,17 @@ svg.klv{width:100%;height:auto;color:var(--ink);font-family:var(--body)}
     <h2>1. Sediakan kuiz</h2>
     <div class="g-row">
       <label>Bab<select id="gUnit"></select></label>
+      <label id="gModBox">Modul<select id="gMod"></select></label>
       <label>Soalan<select id="gSub"></select></label>
       <label>Rentak<select id="gPace"><option value="murid">Rentak murid (murid bergerak sendiri)</option><option value="guru">Rentak guru (guru memimpin soalan)</option></select></label>
-      <label>Masa setiap soalan<select id="gTmr"><option value="60">1 minit</option><option value="30">30 saat</option><option value="90">1 minit 30 saat</option><option value="120">2 minit</option><option value="0">Tiada had masa</option></select></label>
+      <label>Pemasa<select id="gTmr">
+        <optgroup label="Masa tetap setiap soalan"><option value="q30">30 saat setiap soalan</option><option value="q45">45 saat setiap soalan</option><option value="q50">50 saat setiap soalan</option><option value="q60" selected>1 minit setiap soalan</option><option value="q90">1 minit 30 saat setiap soalan</option><option value="q120">2 minit setiap soalan</option><option value="q180">3 minit setiap soalan</option></optgroup>
+        <optgroup label="Kira detik keseluruhan kuiz (rentak murid)"><option value="j600">10 minit (keseluruhan)</option><option value="j900">15 minit (keseluruhan)</option><option value="j1200">20 minit (keseluruhan)</option><option value="j1800">30 minit (keseluruhan)</option><option value="j2400">40 minit (keseluruhan)</option><option value="j2700">45 minit (keseluruhan)</option><option value="j3600">1 jam (keseluruhan)</option><option value="j5400">1 jam 30 minit (keseluruhan)</option></optgroup>
+        <option value="0">Tiada had masa</option></select></label>
       <a class="btn" id="gPrev" target="_blank" rel="noopener" title="Lihat dan cuba soalan seperti murid (jawapan tidak dihantar)">👁 Pratonton soalan</a>
       <button class="btn primary" id="gStart">▶ Mula sesi</button>
     </div>
-    <p class="g-note">Murid mengimbas kod QR (atau buka pautan dan taip kod bilik), tulis nama, kemudian menjawab soalan kuiz baharu (aneka pilihan, isi jawapan, padankan dan gariskan), berbeza daripada latihan drag &amp; drop. Setiap soalan dijawab sekali sahaja. <b>Rentak murid:</b> murid menjawab mengikut kelajuan sendiri. <b>Rentak guru:</b> anda memaparkan soalan satu demi satu dan semua murid menjawab soalan yang sama serentak. Kedua-dua rentak ada had masa bagi setiap soalan (lalai 1 minit). Anda boleh memantau kemajuan dan menamatkan kuiz pada bila-bila masa.</p>
+    <p class="g-note">Murid mengimbas kod QR (atau buka pautan dan taip kod bilik), tulis nama, kemudian menjawab soalan kuiz baharu (aneka pilihan, isi jawapan, padankan dan gariskan), berbeza daripada latihan drag &amp; drop. Setiap soalan dijawab sekali sahaja. <b>Rentak murid:</b> murid menjawab mengikut kelajuan sendiri. <b>Rentak guru:</b> anda memaparkan soalan satu demi satu dan semua murid menjawab soalan yang sama serentak. <b>Pemasa:</b> pilih masa tetap bagi setiap soalan (30 saat hingga 3 minit), atau <b>kira detik keseluruhan</b> (contoh 30 minit) yang bermula apabila anda menekan Mula kuiz: apabila masa tamat, jawapan semua murid dihantar secara automatik (rentak murid sahaja). <b>Modul 1–5:</b> set soalan berbeza bagi bab yang sama. Anda boleh memantau kemajuan dan menamatkan kuiz pada bila-bila masa.</p>
     <p class="g-warn" id="gDemo" hidden><b>Mod demo:</b> Firebase belum ditetapkan, jadi murid hanya boleh disambung dalam <b>pelayar yang sama</b> (buka pautan murid dalam tab lain untuk mencuba). Untuk kegunaan kelas sebenar, isi <b>js/firebase-config.js</b>.</p>
     <div id="gRoomsBox" hidden><p class="g-note">Sesi terdahulu pada peranti ini:</p><div class="g-rooms" id="gRooms"></div></div>
   </section>
@@ -995,7 +999,7 @@ Q:[
 
 </script>
 <script>
-/* ================= KUIZLAH · BAB 2: EKOSISTEM =================
+/* ================= KUIZLAH · BAB 2: EKOSISTEM (5 MODUL × 40 SOALAN = 200; 10 setiap subtopik setiap modul) =================
    Soalan BAHARU (bukan salinan latihan drag & drop js/02-data-soalan-bab2.js) berdasarkan gaya
    Target PBD Sains T2 Bab 2 (PDF 19–31) + Nota Grafik (PDF 3).
    Format: lihat js/65-enjin-kuiz-langsung.js dan _alat/BRIEF-KUIZ-LANGSUNG.md */
@@ -1047,6 +1051,543 @@ Q:[
 {s:'2.4',t:'pilih',q:'Sebuah kampung di tepi sungai kerap dilanda banjir kilat selepas bukit berhampiran ditarah untuk projek perumahan. Cadangkan langkah yang <b>paling sesuai</b>.',o:['Menanam semula pokok di lereng bukit dan membina sistem saliran yang baik','Menurap semua kawasan lapang dengan konkrit','Menebang pokok di tebing sungai supaya air mengalir laju','Membuang sisa binaan ke dalam sungai untuk meninggikan tebing'],a:0,ex:'Akar pokok mencengkam tanah dan membantu air meresap ke dalam tanah, jadi air larian berkurang. Saliran yang baik mengalirkan air hujan dengan cepat. Permukaan konkrit menambah air larian.'}
 ]};
 })();
+
+/* KUIZLAH · BAB 2 · subtopik 2.1 Aliran tenaga dalam ekosistem: tambahan Modul 1 + Modul 2–5
+   Rujukan: Target PBD Sains T2 Bab 2 (PDF 19–20) + Nota Grafik (PDF 3). Tidak menyalin js/02-data-soalan-bab2.js
+   atau soalan 2.1 sedia ada dalam js/72-kuiz-langsung-bab2.js. */
+(function(){
+var K=window.__KL[2];
+/* ---------- rajah: siratan makanan (anak panah = "dimakan oleh") ---------- */
+function WEBS(id,W,H,nodes,edges){
+  var hh=12,hw=function(n){return Math.max(30,n[0].length*3.6+10);};
+  var s='<svg class="klv" viewBox="0 0 '+W+' '+H+'" width="'+W+'"><defs><marker id="'+id+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#334155"/></marker></defs>';
+  edges.forEach(function(e){var A=nodes[e[0]],B=nodes[e[1]],dx=B[1]-A[1],dy=B[2]-A[2],L=Math.sqrt(dx*dx+dy*dy),ux=dx/L,uy=dy/L;
+    var ex=function(n){return Math.min(ux?hw(n)/Math.abs(ux):1e9,uy?hh/Math.abs(uy):1e9);};
+    var sa=ex(A)+2,sb=ex(B)+3;
+    s+='<line x1="'+(A[1]+ux*sa).toFixed(1)+'" y1="'+(A[2]+uy*sa).toFixed(1)+'" x2="'+(B[1]-ux*sb).toFixed(1)+'" y2="'+(B[2]-uy*sb).toFixed(1)+'" stroke="#334155" stroke-width="1.8" marker-end="url(#'+id+')"/>';});
+  nodes.forEach(function(n){var w=hw(n);s+='<rect x="'+(n[1]-w).toFixed(1)+'" y="'+(n[2]-hh)+'" width="'+(2*w).toFixed(1)+'" height="24" rx="6" fill="'+n[3]+'" stroke="#64748b"/><text x="'+n[1]+'" y="'+(n[2]+4)+'" text-anchor="middle" font-size="12" fill="#1e293b">'+n[0]+'</text>';});
+  return s+'<text x="6" y="'+(H-4)+'" font-size="11" fill="#475569">→ : dimakan oleh</text></svg>';
+}
+var G='#bbf7d0',P1='#bfdbfe',P2='#fed7aa',P3='#fde68a';
+/* Modul 2: kolam */
+var WEB2=WEBS('kl2s21w2',320,226,[['Alga',200,208,G],['Berudu',80,158,P1],['Siput',250,158,P1],['Ikan kecil',80,108,P2],['Itik',250,98,P2],['Ikan haruan',80,56,P3],['Bangau',250,26,P3]],
+  [[0,1],[0,2],[1,3],[2,4],[3,4],[3,5],[3,6],[5,6]]);
+/* Modul 3: hutan */
+var WEB3=WEBS('kl2s21w3',320,226,[['Pokok',200,208,G],['Ulat',70,158,P1],['Rusa',260,158,P1],['Burung',70,104,P2],['Ular',180,70,P2],['Harimau',260,96,P3],['Helang',90,26,P3]],
+  [[0,1],[0,2],[1,3],[3,4],[3,6],[4,6],[2,5]]);
+/* Modul 4: laut */
+var WEB4=WEBS('kl2s21w4',320,240,[['Fitoplankton',200,222,G],['Zooplankton',70,172,P1],['Udang',260,172,P1],['Ikan bilis',70,120,P2],['Sotong',260,112,P2],['Ikan tongkol',160,66,P3],['Jerung',160,20,P3]],
+  [[0,1],[0,2],[1,3],[2,4],[3,4],[3,5],[4,5],[5,6]]);
+/* Modul 5: ladang kelapa sawit */
+var WEB5=WEBS('kl2s21w5',320,206,[['Kelapa sawit',200,188,G],['Tikus',80,136,P1],['Ulat',250,136,P1],['Burung',250,84,P2],['Burung hantu',70,46,P2],['Ular sawa',190,24,P3]],
+  [[0,1],[0,2],[2,3],[1,4],[1,5],[3,5]]);
+/* ---------- rajah: piramid (bawah → atas) ---------- */
+function PYR(lv,tajuk,sisi){
+  var n=lv.length,h=32,W=320,H=n*h+(tajuk?30:12),s='<svg class="klv" viewBox="0 0 '+W+' '+H+'" width="'+W+'">',cols=['#bbf7d0','#bfdbfe','#fed7aa','#fde68a','#fecaca'];
+  lv.forEach(function(t,i){var B=sisi?200:230,w=B-i*((B-60)/Math.max(1,n-1)),y=H-(tajuk?22:6)-(i+1)*h,x=(sisi?110:160)-w/2;
+    s+='<rect x="'+x.toFixed(1)+'" y="'+y+'" width="'+w.toFixed(1)+'" height="'+(h-2)+'" fill="'+cols[i]+'" stroke="#64748b"/><text x="'+(x+w/2).toFixed(1)+'" y="'+(y+20)+'" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">'+t+'</text>';
+    if(sisi)s+='<text x="220" y="'+(y+20)+'" font-size="11" fill="#475569">'+sisi[i]+'</text>';});
+  if(tajuk)s+='<text x="'+(sisi?110:160)+'" y="'+(H-6)+'" text-anchor="middle" font-size="12" fill="#334155">'+tajuk+'</text>';
+  return s+'</svg>';
+}
+var PYR1=PYR(['P','Q','R','S'],'Piramid tenaga');
+var PYR3=PYR(['Rumput','Belalang','Katak','Ular'],'Piramid nombor');
+var PYR4=PYR(['P','Q','R','S'],'Piramid tenaga');
+var PYR5=PYR(['20 000 kJ','2 000 kJ','200 kJ','20 kJ'],'Piramid tenaga',['pengeluar','pengguna primer','pengguna sekunder','pengguna tertier']);
+/* ---------- rajah: aliran tenaga ---------- */
+var AM='<defs><marker id="IDM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#334155"/></marker></defs>';
+function KOTAK(x,l1,l2,f){return '<rect x="'+x+'" y="14" width="94" height="50" rx="7" fill="'+f+'" stroke="#64748b"/><text x="'+(x+47)+'" y="35" text-anchor="middle" font-size="12" fill="#1e293b">'+l1+'</text><text x="'+(x+47)+'" y="52" text-anchor="middle" font-size="12" fill="#1e293b">'+l2+'</text>';}
+function PANAH(x1,y1,x2,y2,id){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#334155" stroke-width="2" marker-end="url(#'+id+')"/>';}
+var TEN2='<svg class="klv" viewBox="0 0 330 140" width="330">'+AM.replace('IDM','kl2s21e2')
+  +KOTAK(6,'Pengeluar','',G)+KOTAK(118,'Pengguna','primer',P1)+KOTAK(230,'Pengguna','sekunder',P2)
+  +PANAH(101,39,115,39,'kl2s21e2')+PANAH(213,39,227,39,'kl2s21e2')
+  +PANAH(53,66,53,104,'kl2s21e2')+PANAH(165,66,165,104,'kl2s21e2')+PANAH(277,66,277,104,'kl2s21e2')
+  +'<g font-size="13" font-weight="bold" fill="#b91c1c" text-anchor="middle"><text x="53" y="124">X</text><text x="165" y="124">X</text><text x="277" y="124">X</text></g></svg>';
+var TEN4='<svg class="klv" viewBox="0 0 330 92" width="330">'+AM.replace('IDM','kl2s21e4')
+  +KOTAK(6,'Fitoplankton','50 000 kJ',G)+KOTAK(118,'Zooplankton','5 000 kJ',P1)+KOTAK(230,'Ikan bilis','Y',P2)
+  +PANAH(101,39,115,39,'kl2s21e4')+PANAH(213,39,227,39,'kl2s21e4')
+  +'<text x="165" y="86" text-anchor="middle" font-size="11" fill="#475569">→ : arah aliran tenaga</text></svg>';
+
+K.Q.push(
+/* ===================== MODUL 1 (tambahan 3) ===================== */
+{m:1,s:'2.1',t:'garis',q:'Gariskan <b>semua</b> organisma yang merupakan <b>pengeluar</b>.',w:['Pokok kelapa','Cendawan','Alga','Siput sawah','Paku-pakis','Bakteria'],a:[0,2,4],ex:'Pokok kelapa, alga dan paku-pakis mempunyai klorofil dan membuat makanan sendiri melalui fotosintesis. Cendawan dan bakteria ialah pengurai; siput sawah ialah pengguna.'},
+{m:1,s:'2.1',t:'pilih',q:'Rajah menunjukkan piramid tenaga bagi rantai makanan padi → belalang → katak → ular. Aras manakah diduduki oleh <b>katak</b>?',v:PYR1,o:['P','Q','R','S'],a:2,tetap:true,ex:'Padi (pengeluar) di dasar P, belalang (pengguna primer) di Q, katak (pengguna sekunder) di R dan ular (pengguna tertier) di puncak S.'},
+{m:1,s:'2.1',t:'isi',q:'Fitoplankton → zooplankton → ikan bilis → sotong.<br>Nyatakan aras trofik <b>ikan bilis</b>.',pre:'Pengguna',a:'sekunder',ex:'Fitoplankton ialah pengeluar, zooplankton pengguna primer dan ikan bilis yang memakan zooplankton ialah pengguna sekunder.'},
+
+/* ===================== MODUL 2 (kolam) ===================== */
+{m:2,s:'2.1',t:'pilih',q:'Rajah menunjukkan siratan makanan di sebuah kolam. Organisma manakah ialah <b>pengguna primer</b>?',v:WEB2,o:['Berudu dan siput','Ikan kecil dan itik','Alga dan berudu','Siput dan ikan haruan'],a:0,ex:'Berudu dan siput memakan alga (pengeluar), jadi kedua-duanya pengguna primer. Alga ialah pengeluar.'},
+{m:2,s:'2.1',t:'pilih',q:'Berdasarkan siratan makanan kolam ini, organisma manakah menduduki <b>lebih daripada satu</b> aras trofik?',v:WEB2,o:['Itik','Siput','Berudu','Alga'],a:0,ex:'Itik memakan siput (pengguna primer), jadi itik pengguna sekunder; itik juga memakan ikan kecil (pengguna sekunder), jadi itik juga pengguna tertier.'},
+{m:2,s:'2.1',t:'garis',q:'Semua ikan kecil di dalam kolam ini ditangkap. Gariskan jawapan yang betul.',v:WEB2,text:'Populasi berudu akan {*bertambah|berkurang}. Itik akan memakan lebih banyak {*siput|alga}. Populasi ikan haruan akan {*berkurang|bertambah}.',ex:'Ikan kecil ialah pemangsa berudu, jadi berudu bertambah. Itik hanya ada siput sebagai makanan, dan ikan haruan kehilangan satu-satunya sumber makanannya.'},
+{m:2,s:'2.1',t:'padan',q:'Padankan organisma dengan jenis pemakanannya.',p:[['Kambing','Herbivor'],['Harimau','Karnivor'],['Beruang','Omnivor'],['Kulat','Pengurai']],x:['Pengeluar'],ex:'Kambing makan tumbuhan (herbivor), harimau makan haiwan (karnivor), beruang makan buah dan ikan (omnivor), kulat menguraikan bahan mati (pengurai).'},
+{m:2,s:'2.1',t:'isi',q:'Alga → siput → itik.<br>Itik menerima 30 kJ tenaga. Anggarkan tenaga yang tersimpan dalam alga.',a:'3000|3 000',suf:'kJ',ex:'Setiap aras menerima kira-kira 10% daripada aras sebelumnya. Jadi siput = 30 × 10 = 300 kJ dan alga = 300 × 10 = 3 000 kJ.'},
+{m:2,s:'2.1',t:'pilih',q:'Rajah menunjukkan aliran tenaga dalam satu rantai makanan. Apakah yang berlaku kepada tenaga <b>X</b>?',v:TEN2,o:['Hilang sebagai haba semasa respirasi dan proses hidup','Disimpan semula dalam pengeluar','Dikitar semula oleh pengurai menjadi cahaya','Dipindahkan terus kepada pengguna tertier'],a:0,ex:'Kira-kira 90% tenaga di setiap aras trofik digunakan untuk proses hidup seperti respirasi dan pergerakan, lalu hilang sebagai haba.'},
+{m:2,s:'2.1',t:'garis',q:'Gariskan <b>semua</b> haiwan yang boleh menjadi <b>pengguna primer</b>.',w:['Arnab','Belalang','Harimau','Rusa','Helang','Ulat'],a:[0,1,3,5],ex:'Pengguna primer memakan pengeluar (tumbuhan). Arnab, belalang, rusa dan ulat ialah herbivor. Harimau dan helang ialah karnivor.'},
+{m:2,s:'2.1',t:'padan',q:'Padankan istilah dengan maksudnya.',p:[['Rantai makanan','Turutan makan-dimakan'],['Siratan makanan','Gabungan beberapa rantai'],['Aras trofik','Kedudukan dalam rantai'],['Pengeluar','Aras trofik pertama']],x:['Aras trofik terakhir'],ex:'Rantai makanan ialah satu turutan organisma makan-dimakan; beberapa rantai yang bersambung membentuk siratan makanan. Aras trofik ialah kedudukan organisma dalam rantai; pengeluar sentiasa di aras pertama.'},
+{m:2,s:'2.1',t:'pilih',q:'Mengapakah rantai makanan jarang mempunyai lebih daripada <b>lima</b> aras trofik?',o:['Tenaga yang tinggal terlalu sedikit untuk menampung aras seterusnya','Pengguna di puncak rantai tidak memerlukan makanan','Pengeluar tidak mendapat cahaya matahari yang cukup','Pengurai memakan semua pengguna di puncak rantai'],a:0,ex:'Hanya kira-kira 10% tenaga dipindahkan ke setiap aras. Selepas beberapa aras, tenaga yang tinggal tidak cukup untuk menampung satu lagi populasi pengguna.'},
+{m:2,s:'2.1',t:'isi',q:'Sumber tenaga utama bagi semua rantai makanan di Bumi ialah …',pre:'Tenaga cahaya',a:'matahari|cahaya matahari|suria',ex:'Pengeluar menyerap tenaga cahaya matahari dan menukarkannya kepada tenaga kimia dalam makanan melalui fotosintesis. Tenaga ini kemudian mengalir kepada pengguna.'},
+
+/* ===================== MODUL 3 (hutan) ===================== */
+{m:3,s:'2.1',t:'isi',q:'Rajah menunjukkan siratan makanan di sebuah hutan. Namakan pengguna primer yang dimakan oleh harimau.',v:WEB3,a:'rusa',ex:'Rusa memakan daun pokok (pengeluar), jadi rusa pengguna primer. Rusa dimakan oleh harimau.'},
+{m:3,s:'2.1',t:'pilih',q:'Berdasarkan siratan makanan hutan ini, jika populasi ulat berkurang dengan mendadak, organisma manakah akan <b>kekurangan makanan secara langsung</b>?',v:WEB3,o:['Burung','Harimau','Rusa','Pokok'],a:0,ex:'Ulat ialah satu-satunya makanan burung dalam siratan ini. Harimau memakan rusa, manakala pokok ialah pengeluar.'},
+{m:3,s:'2.1',t:'pilih',q:'Rajah menunjukkan piramid nombor bagi rantai makanan rumput → belalang → katak → ular. Pernyataan manakah yang <b>betul</b>?',v:PYR3,o:['Bilangan organisma berkurang dari pengeluar ke pengguna tertier','Ular mempunyai bilangan individu yang paling banyak','Tenaga bertambah dari dasar ke puncak piramid','Katak ialah pengguna primer'],a:0,ex:'Rumput (pengeluar) paling banyak di dasar. Tenaga berkurang di setiap aras, jadi bilangan organisma yang dapat ditampung semakin sedikit hingga ular (pengguna tertier) di puncak.'},
+{m:3,s:'2.1',t:'padan',q:'Padankan aras trofik dengan kedudukannya dalam rantai makanan.',p:[['Aras trofik pertama','Pengeluar'],['Aras trofik kedua','Pengguna primer'],['Aras trofik ketiga','Pengguna sekunder'],['Aras trofik keempat','Pengguna tertier']],x:['Pengurai'],ex:'Rantai makanan bermula dengan pengeluar (aras 1), diikuti pengguna primer (aras 2), pengguna sekunder (aras 3) dan pengguna tertier (aras 4).'},
+{m:3,s:'2.1',t:'isi',q:'Daun → ulat → burung.<br>Ulat menerima 800 kJ tenaga dan burung menerima 80 kJ. Berapakah peratus tenaga yang dipindahkan daripada ulat kepada burung?',a:'10',suf:'%',ex:'80 ÷ 800 × 100% = 10%. Selebihnya (720 kJ) digunakan oleh ulat dan kebanyakannya hilang sebagai haba.'},
+{m:3,s:'2.1',t:'garis',q:'Gariskan jawapan yang betul.',text:'Tenaga dipindahkan dalam rantai makanan dalam bentuk tenaga {*kimia|bunyi} yang tersimpan dalam makanan. Aliran tenaga dalam ekosistem adalah {*sehala|berkitar}.',ex:'Pengeluar menukar tenaga cahaya kepada tenaga kimia dalam makanan. Tenaga mengalir sehala dari pengeluar kepada pengguna dan akhirnya hilang sebagai haba; tenaga tidak dikitar semula.'},
+{m:3,s:'2.1',t:'pilih',q:'Mengapakah bilangan harimau di sebuah hutan jauh lebih sedikit berbanding bilangan rusa?',o:['Tenaga yang sampai ke aras trofik harimau jauh lebih sedikit','Harimau tidak memerlukan banyak makanan','Rusa membiak lebih perlahan daripada harimau','Harimau menjalankan fotosintesis'],a:0,ex:'Hanya kira-kira 10% tenaga rusa dipindahkan kepada harimau. Tenaga yang sedikit di aras trofik yang lebih tinggi hanya dapat menampung bilangan pemangsa yang sedikit.'},
+{m:3,s:'2.1',t:'garis',q:'Gariskan <b>semua</b> haiwan <b>karnivor</b>.',w:['Harimau','Rusa','Helang','Ular','Ulat','Kambing'],a:[0,2,3],ex:'Harimau, helang dan ular memakan haiwan lain sahaja (karnivor). Rusa, ulat dan kambing memakan tumbuhan (herbivor).'},
+{m:3,s:'2.1',t:'padan',q:'Pokok meranti → rusa sambar → harimau belang.<br>Padankan organisma dengan peranannya.',p:[['Pokok meranti','Pengeluar'],['Rusa sambar','Pengguna primer'],['Harimau belang','Pengguna sekunder'],['Kulat pada kayu reput','Pengurai']],x:['Pengguna tertier'],ex:'Pokok meranti membuat makanan sendiri; rusa sambar memakan daunnya; harimau belang memakan rusa. Kulat menguraikan kayu yang mati.'},
+{m:3,s:'2.1',t:'isi',q:'Lengkapkan pernyataan tentang piramid tenaga.',text:'Dalam piramid tenaga, {0} berada di dasar kerana menyimpan tenaga yang paling {1}.',a:['pengeluar|tumbuhan hijau|tumbuhan','banyak|tinggi|besar'],ex:'Pengeluar menerima tenaga terus daripada matahari, jadi aras ini menyimpan tenaga paling banyak. Tenaga berkurang di setiap aras ke atas.'},
+
+/* ===================== MODUL 4 (laut) ===================== */
+{m:4,s:'2.1',t:'isi',q:'Rajah menunjukkan siratan makanan di laut. Berapakah bilangan aras trofik dalam rantai makanan yang <b>paling panjang</b>?',v:WEB4,a:'6|enam',suf:'aras trofik',ex:'Rantai paling panjang: fitoplankton → zooplankton → ikan bilis → sotong → ikan tongkol → jerung, iaitu 6 aras trofik.'},
+{m:4,s:'2.1',t:'pilih',q:'Berdasarkan siratan makanan laut ini, apakah kesan <b>segera</b> jika jerung diburu secara berleluasa untuk siripnya?',v:WEB4,o:['Populasi ikan tongkol bertambah','Populasi ikan tongkol berkurang','Populasi fitoplankton bertambah serta-merta','Populasi udang pupus'],a:0,ex:'Jerung ialah pemangsa ikan tongkol. Apabila jerung berkurang, kurang ikan tongkol dimakan, jadi populasi ikan tongkol bertambah.'},
+{m:4,s:'2.1',t:'pilih',q:'Rajah menunjukkan aliran tenaga dalam satu rantai makanan di laut. Berapakah nilai <b>Y</b>?',v:TEN4,o:['500 kJ','50 kJ','4 500 kJ','5 000 kJ'],a:0,ex:'Kira-kira 10% tenaga dipindahkan ke aras seterusnya: 10% × 5 000 kJ = 500 kJ.'},
+{m:4,s:'2.1',t:'garis',q:'Gariskan jawapan yang betul.',text:'Semakin tinggi aras trofik, semakin {*sedikit|banyak} tenaga yang diterima oleh organisma. Oleh itu, bilangan organisma di aras trofik tertinggi biasanya paling {*sedikit|banyak}.',ex:'Tenaga berkurang kira-kira 90% di setiap aras trofik. Tenaga yang sedikit di puncak rantai hanya dapat menampung bilangan organisma yang sedikit.'},
+{m:4,s:'2.1',t:'padan',q:'Berdasarkan siratan makanan di laut, padankan istilah dengan contohnya.',p:[['Pengeluar','Fitoplankton'],['Pengguna primer','Zooplankton'],['Pengguna teratas','Jerung'],['Pengurai','Bakteria']],x:['Air laut'],ex:'Fitoplankton berfotosintesis (pengeluar); zooplankton memakan fitoplankton (pengguna primer); jerung di puncak siratan; bakteria menguraikan organisma mati. Air laut ialah komponen bukan hidup.'},
+{m:4,s:'2.1',t:'isi',q:'Seekor udang menerima 1 000 kJ tenaga daripada makanannya. Anggarkan jumlah tenaga yang <b>tidak</b> dipindahkan kepada sotong yang memakannya.',a:'900',suf:'kJ',ex:'Hanya kira-kira 10% (100 kJ) dipindahkan kepada sotong. Kira-kira 90% (900 kJ) digunakan oleh udang dan kebanyakannya hilang sebagai haba.'},
+{m:4,s:'2.1',t:'garis',q:'Gariskan <b>semua</b> haiwan <b>omnivor</b>.',w:['Ayam','Beruang','Lembu','Manusia','Helang','Kambing'],a:[0,1,3],ex:'Ayam (bijirin dan cacing), beruang (buah dan ikan) dan manusia memakan tumbuhan dan haiwan. Lembu dan kambing herbivor; helang karnivor.'},
+{m:4,s:'2.1',t:'pilih',q:'Mengapakah tumbuhan hijau dikenali sebagai <b>pengeluar</b>?',o:['Membuat makanan sendiri melalui fotosintesis','Menyerap air dan garam mineral dari tanah','Menguraikan organisma yang mati','Memakan organisma lain untuk tenaga'],a:0,ex:'Tumbuhan hijau mempunyai klorofil untuk menyerap cahaya matahari dan membuat makanan sendiri (fotosintesis). Makanan ini menjadi sumber tenaga bagi semua pengguna.'},
+{m:4,s:'2.1',t:'padan',q:'Rajah menunjukkan piramid tenaga bagi rantai makanan fitoplankton → zooplankton → ikan bilis → ikan tongkol. Padankan aras dengan organisma.',v:PYR4,p:[['P','Fitoplankton'],['Q','Zooplankton'],['R','Ikan bilis'],['S','Ikan tongkol']],ex:'Pengeluar (fitoplankton) di dasar P kerana tenaganya paling banyak; tenaga berkurang ke atas hingga pengguna tertier (ikan tongkol) di puncak S.'},
+{m:4,s:'2.1',t:'pilih',q:'Siti berkata, "Tenaga dikitar semula dalam ekosistem sama seperti nutrien." Adakah kenyataan Siti betul?',o:['Tidak, tenaga mengalir sehala dan akhirnya hilang sebagai haba','Ya, pengurai mengembalikan tenaga kepada matahari','Ya, haba diserap semula oleh tumbuhan untuk fotosintesis','Tidak, tenaga hanya wujud dalam pengeluar'],a:0,ex:'Nutrien dikitar semula oleh pengurai, tetapi tenaga mengalir sehala: cahaya matahari → pengeluar → pengguna, dan hilang sebagai haba yang tidak boleh digunakan semula oleh tumbuhan.'},
+
+/* ===================== MODUL 5 (ladang kelapa sawit / kebun) ===================== */
+{m:5,s:'2.1',t:'pilih',q:'Rajah menunjukkan siratan makanan di ladang kelapa sawit. <b>Pilih DUA</b> organisma yang merupakan pengguna sekunder <b>sahaja</b>.',v:WEB5,o:['Burung','Burung hantu','Ular sawa','Tikus'],a:[0,1],ex:'Burung (makan ulat) dan burung hantu (makan tikus) hanya memakan pengguna primer. Ular sawa memakan tikus dan burung, jadi ia pengguna sekunder dan tertier. Tikus ialah pengguna primer.'},
+{m:5,s:'2.1',t:'garis',q:'Racun tikus digunakan secara berleluasa di ladang ini. Gariskan jawapan yang betul.',v:WEB5,text:'Populasi burung hantu akan {*berkurang|bertambah}. Ular sawa akan memakan lebih banyak {*burung|tikus}. Akibatnya, populasi ulat akan {*bertambah|berkurang}.',ex:'Tikus ialah makanan burung hantu dan ular sawa. Tanpa tikus, ular sawa memakan lebih banyak burung; apabila burung berkurang, kurang ulat dimakan, jadi ulat bertambah.'},
+{m:5,s:'2.1',t:'pilih',q:'Rajah menunjukkan piramid tenaga bagi satu ekosistem. Mengapakah bentuknya lebar di dasar dan sempit di puncak?',v:PYR5,o:['Tenaga berkurang di setiap aras trofik kerana kebanyakannya hilang sebagai haba','Pengguna tertier mempunyai saiz badan paling kecil','Pengeluar menerima tenaga daripada pengguna','Tenaga bertambah apabila dipindahkan ke aras seterusnya'],a:0,ex:'Hanya kira-kira 10% tenaga dipindahkan ke aras seterusnya (20 000 → 2 000 → 200 → 20 kJ). Selebihnya digunakan untuk proses hidup dan hilang sebagai haba.'},
+{m:5,s:'2.1',t:'isi',q:'Kubis → ulat → ayam → manusia.<br>Manusia menerima 12 kJ tenaga. Anggarkan tenaga yang tersimpan dalam ulat.',a:'1200|1 200',suf:'kJ',ex:'Setiap aras menerima kira-kira 10% daripada aras sebelumnya, jadi kira ke belakang ×10: ayam = 120 kJ, ulat = 1 200 kJ.'},
+{m:5,s:'2.1',t:'padan',q:'Pokok cili → kutu daun → kumbang kura-kura.<br>Padankan organisma di kebun dengan peranannya.',p:[['Pokok cili','Pengeluar'],['Kutu daun','Pengguna primer'],['Kumbang kura-kura','Pengguna sekunder'],['Bakteria tanah','Pengurai']],x:['Pengguna tertier'],ex:'Pokok cili membuat makanan sendiri; kutu daun menghisap cecair pokok cili; kumbang kura-kura memakan kutu daun; bakteria tanah menguraikan bahan mati.'},
+{m:5,s:'2.1',t:'garis',q:'Gariskan <b>semua</b> pernyataan yang betul tentang <b>pengurai</b>.',w:['Menguraikan organisma yang mati','Membuat makanan sendiri','Contohnya bakteria dan kulat','Mengembalikan nutrien ke dalam tanah','Berada di aras trofik pertama'],a:[0,2,3],ex:'Pengurai seperti bakteria dan kulat menguraikan organisma mati kepada nutrien ringkas yang dikembalikan ke tanah. Pengeluar (bukan pengurai) membuat makanan sendiri dan berada di aras trofik pertama.'},
+{m:5,s:'2.1',t:'pilih',q:'Antara berikut, rantai makanan manakah ditulis dengan <b>betul</b>?',o:['Padi → belalang → katak → ular','Belalang → padi → katak → ular','Ular → katak → belalang → padi','Katak → padi → belalang → ular'],a:0,ex:'Rantai makanan bermula dengan pengeluar (padi) dan anak panah bermaksud "dimakan oleh": padi dimakan belalang, belalang dimakan katak, katak dimakan ular.'},
+{m:5,s:'2.1',t:'isi',q:'Monyet memakan buah-buahan, pucuk daun dan serangga. Berdasarkan jenis makanannya, monyet ialah haiwan …',a:'omnivor|omnivora',ex:'Monyet memakan tumbuhan (buah, pucuk) dan haiwan (serangga), jadi monyet ialah omnivor.'},
+{m:5,s:'2.1',t:'pilih',q:'Jabatan PERHILITAN ingin menambah populasi harimau di sebuah hutan simpan. Cadangan manakah <b>paling berkesan</b> untuk jangka panjang?',o:['Memulihara hutan supaya tumbuhan dan populasi rusa bertambah','Melepaskan lebih banyak harimau tanpa menambah mangsanya','Memburu rusa supaya harimau lebih aktif','Menebang pokok supaya harimau mudah bergerak'],a:0,ex:'Harimau bergantung pada tenaga daripada mangsa (rusa) yang bergantung pada pengeluar (tumbuhan). Lebih banyak pengeluar dan mangsa membekalkan lebih banyak tenaga untuk menampung lebih banyak harimau.'},
+{m:5,s:'2.1',t:'padan',q:'Padankan aras trofik dengan anggaran peratus tenaga <b>pengeluar</b> yang sampai kepadanya.',p:[['Pengguna primer','10%'],['Pengguna sekunder','1%'],['Pengguna tertier','0.1%']],x:['90%'],ex:'Setiap pemindahan hanya kira-kira 10%: 10% daripada pengeluar sampai ke pengguna primer, 10% × 10% = 1% ke pengguna sekunder, dan 0.1% ke pengguna tertier.'}
+);
+})();
+
+/* KUIZLAH · BAB 2 · subtopik 2.2: tambahan Modul 1 + Modul 2–5 */
+(function(){
+var K=window.__KL[2];
+/* ---- rajah SVG (id <marker> berawalan kl2s22) ---- */
+var MK=function(id,c){return '<defs><marker id="'+id+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="'+c+'"/></marker></defs>';};
+var LT=function(x,y,t){return '<circle cx="'+x+'" cy="'+y+'" r="10" fill="#fff" stroke="#334155"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">'+t+'</text>';};
+
+/* M2: pereputan daun oleh kulat */
+var V_REPUT='<svg class="klv" viewBox="0 0 300 160" width="300">'+MK('kl2s22a','#334155')
+ +'<rect x="0" y="122" width="300" height="38" fill="#d6b98c"/>'
+ +'<ellipse cx="120" cy="120" rx="18" ry="6" fill="#a16207" stroke="#713f12"/><ellipse cx="150" cy="118" rx="16" ry="5" fill="#ca8a04" stroke="#713f12"/><ellipse cx="176" cy="121" rx="16" ry="5" fill="#a16207" stroke="#713f12"/>'
+ +'<rect x="203" y="98" width="8" height="22" fill="#fef3c7" stroke="#92400e"/><path d="M190 100 Q207 78 224 100Z" fill="#f87171" stroke="#991b1b"/>'
+ +'<line x1="70" y1="32" x2="116" y2="106" stroke="#334155" stroke-width="2" marker-end="url(#kl2s22a)"/>'
+ +'<line x1="216" y1="80" x2="250" y2="30" stroke="#334155" stroke-width="2" marker-end="url(#kl2s22a)"/>'
+ +'<g font-size="12" fill="#1e293b"><text x="34" y="26" font-weight="bold">gas X</text><text x="244" y="22" font-weight="bold">gas Y</text><text x="150" y="146" text-anchor="middle">daun mati</text><text x="230" y="114">kulat</text></g></svg>';
+
+/* M2: graf suhu purata bumi */
+var V_SUHU='<svg class="klv" viewBox="0 0 300 192" width="300">'
+ +'<line x1="50" y1="160" x2="285" y2="160" stroke="#334155" stroke-width="1.5"/><line x1="50" y1="20" x2="50" y2="160" stroke="#334155" stroke-width="1.5"/>'
+ +'<polyline points="90,140 150,120 210,90 270,40" fill="none" stroke="#dc2626" stroke-width="2.5"/>'
+ +'<g fill="#dc2626"><circle cx="90" cy="140" r="4"/><circle cx="150" cy="120" r="4"/><circle cx="210" cy="90" r="4"/><circle cx="270" cy="40" r="4"/></g>'
+ +'<g font-size="12" fill="#1e293b" text-anchor="middle"><text x="90" y="130">13.9</text><text x="150" y="110">14.1</text><text x="210" y="80">14.4</text><text x="262" y="30">14.9</text>'
+ +'<text x="90" y="176">1960</text><text x="150" y="176">1980</text><text x="210" y="176">2000</text><text x="270" y="176">2020</text><text x="168" y="190">Tahun</text></g>'
+ +'<text x="16" y="90" font-size="11" fill="#334155" transform="rotate(-90 16 90)" text-anchor="middle">Suhu purata bumi (°C)</text></svg>';
+
+/* M2: akuarium */
+var V_AKUA='<svg class="klv" viewBox="0 0 300 178" width="300">'
+ +'<circle cx="286" cy="16" r="11" fill="#fde047" stroke="#ca8a04"/>'
+ +'<rect x="30" y="20" width="240" height="130" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/><rect x="32" y="40" width="236" height="108" fill="#bae6fd"/><rect x="32" y="134" width="236" height="14" fill="#d6d3d1"/>'
+ +'<g fill="none" stroke="#15803d" stroke-width="4"><path d="M70 134 Q58 104 72 76 Q80 58 70 46"/><path d="M90 134 Q100 108 88 84 Q82 70 92 58"/></g>'
+ +'<g fill="#4ade80" stroke="#15803d"><ellipse cx="62" cy="96" rx="8" ry="4"/><ellipse cx="80" cy="74" rx="8" ry="4"/><ellipse cx="98" cy="100" rx="8" ry="4"/><ellipse cx="84" cy="56" rx="7" ry="4"/></g>'
+ +'<g fill="#fff" stroke="#0369a1"><circle cx="98" cy="70" r="3"/><circle cx="102" cy="58" r="3"/><circle cx="97" cy="48" r="2.5"/></g>'
+ +'<ellipse cx="200" cy="90" rx="22" ry="12" fill="#fb923c" stroke="#9a3412"/><path d="M222 90 L238 80 L238 100Z" fill="#fb923c" stroke="#9a3412"/><circle cx="189" cy="87" r="2.5" fill="#0f172a"/>'
+ +'<g font-size="12" fill="#1e293b" text-anchor="middle"><text x="80" y="168">tumbuhan akuatik</text><text x="205" y="168">ikan</text></g></svg>';
+
+/* M3: wap air dari tiga sumber */
+var V_WAP='<svg class="klv" viewBox="0 0 320 192" width="320">'+MK('kl2s22b','#1d4ed8')
+ +'<rect x="70" y="8" width="180" height="28" rx="8" fill="#e0f2fe" stroke="#0284c7"/><text x="160" y="27" text-anchor="middle" font-size="12" fill="#0c4a6e">Wap air di atmosfera</text>'
+ +'<line x1="55" y1="106" x2="100" y2="40" stroke="#1d4ed8" stroke-width="2" marker-end="url(#kl2s22b)"/><line x1="160" y1="132" x2="160" y2="40" stroke="#1d4ed8" stroke-width="2" marker-end="url(#kl2s22b)"/><line x1="262" y1="144" x2="220" y2="40" stroke="#1d4ed8" stroke-width="2" marker-end="url(#kl2s22b)"/>'
+ +LT(60,70,'J')+LT(176,88,'K')+LT(262,92,'L')
+ +'<rect x="46" y="140" width="10" height="28" fill="#92400e"/><circle cx="51" cy="128" r="20" fill="#86efac" stroke="#15803d"/>'
+ +'<ellipse cx="160" cy="152" rx="24" ry="11" fill="#e7d3b5" stroke="#78350f"/><circle cx="188" cy="142" r="8" fill="#e7d3b5" stroke="#78350f"/><path d="M144 161v9M154 162v8M168 162v8M176 161v9" stroke="#78350f" stroke-width="2"/>'
+ +'<ellipse cx="265" cy="160" rx="42" ry="11" fill="#93c5fd" stroke="#1d4ed8"/>'
+ +'<g font-size="12" fill="#1e293b" text-anchor="middle"><text x="51" y="186">Tumbuhan</text><text x="160" y="186">Haiwan</text><text x="265" y="186">Tasik</text></g></svg>';
+
+/* M3: kesan rumah hijau */
+var V_RH='<svg class="klv" viewBox="0 0 320 192" width="320">'+MK('kl2s22c','#ca8a04')+MK('kl2s22d','#dc2626')
+ +'<circle cx="34" cy="30" r="18" fill="#fde047" stroke="#ca8a04"/><text x="58" y="26" font-size="11" fill="#854d0e">cahaya matahari</text>'
+ +'<path d="M0 100 Q160 50 320 100" stroke="#f59e0b" stroke-width="12" fill="none" stroke-opacity="0.45"/>'
+ +'<text x="230" y="58" text-anchor="middle" font-size="11" fill="#92400e">lapisan gas rumah hijau</text>'
+ +'<path d="M20 192 Q160 118 300 192Z" fill="#86efac" stroke="#15803d"/><text x="160" y="182" text-anchor="middle" font-size="12" fill="#14532d">Bumi</text>'
+ +'<line x1="48" y1="46" x2="118" y2="150" stroke="#ca8a04" stroke-width="2.5" marker-end="url(#kl2s22c)"/>'
+ +'<polyline points="160,150 196,82 232,150" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5 3" marker-end="url(#kl2s22d)"/>'
+ +'<text x="244" y="138" font-size="11" fill="#b91c1c">haba</text></svg>';
+
+/* M3: dua bukit selepas hujan */
+var V_BUKIT='<svg class="klv" viewBox="0 0 320 182" width="320">'
+ +'<g stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="4 4"><line x1="40" y1="12" x2="40" y2="60"/><line x1="80" y1="12" x2="80" y2="60"/><line x1="120" y1="12" x2="120" y2="60"/><line x1="200" y1="12" x2="200" y2="60"/><line x1="240" y1="12" x2="240" y2="60"/><line x1="280" y1="12" x2="280" y2="60"/></g>'
+ +'<path d="M10 150 Q80 40 150 150Z" fill="#bbf7d0" stroke="#15803d"/><path d="M170 150 Q240 40 310 150Z" fill="#d6b98c" stroke="#92400e"/>'
+ +'<g fill="#22c55e" stroke="#15803d"><circle cx="80" cy="104" r="10"/><circle cx="60" cy="118" r="10"/><circle cx="100" cy="118" r="10"/><circle cx="42" cy="136" r="9"/><circle cx="118" cy="136" r="9"/><circle cx="80" cy="132" r="10"/></g>'
+ +'<g fill="#92400e"><rect x="226" y="112" width="5" height="6"/><rect x="250" y="122" width="5" height="6"/><rect x="214" y="132" width="5" height="6"/><rect x="266" y="136" width="5" height="6"/></g>'
+ +'<rect x="6" y="150" width="148" height="10" fill="#93c5fd"/><rect x="166" y="150" width="148" height="10" fill="#93c5fd"/>'
+ +'<g font-size="12" fill="#1e293b" text-anchor="middle"><text x="80" y="176">Bukit P / sungai P</text><text x="240" y="176">Bukit Q / sungai Q</text></g></svg>';
+
+/* M4: kitar oksigen */
+var V_O2='<svg class="klv" viewBox="0 0 320 190" width="320">'+MK('kl2s22e','#334155')
+ +'<rect x="80" y="8" width="160" height="28" rx="8" fill="#ecfccb" stroke="#4d7c0f"/><text x="160" y="27" text-anchor="middle" font-size="12" fill="#365314">Oksigen di atmosfera</text>'
+ +'<g stroke="#334155" stroke-width="2"><line x1="45" y1="106" x2="108" y2="40" marker-end="url(#kl2s22e)"/><line x1="150" y1="40" x2="130" y2="110" marker-end="url(#kl2s22e)"/><line x1="188" y1="40" x2="203" y2="118" marker-end="url(#kl2s22e)"/><line x1="230" y1="40" x2="278" y2="116" marker-end="url(#kl2s22e)"/></g>'
+ +LT(60,64,'W')+LT(124,72,'X')+LT(214,74,'Y')+LT(274,68,'Z')
+ +'<rect x="36" y="140" width="8" height="26" fill="#92400e"/><circle cx="40" cy="128" r="18" fill="#86efac" stroke="#15803d"/>'
+ +'<g stroke="#334155" stroke-width="2" fill="none"><circle cx="128" cy="122" r="7" fill="#fde68a"/><line x1="128" y1="129" x2="128" y2="152"/><line x1="116" y1="138" x2="140" y2="138"/><line x1="128" y1="152" x2="120" y2="166"/><line x1="128" y1="152" x2="136" y2="166"/></g>'
+ +'<path d="M205 124 Q190 145 197 160 L213 160 Q220 145 205 124Z" fill="#fb923c" stroke="#c2410c"/><rect x="192" y="160" width="26" height="6" fill="#92400e"/>'
+ +'<rect x="281" y="140" width="8" height="24" fill="#fef3c7" stroke="#92400e"/><path d="M268 142 Q285 118 302 142Z" fill="#f87171" stroke="#991b1b"/>'
+ +'<g font-size="12" fill="#1e293b" text-anchor="middle"><text x="40" y="184">Tumbuhan</text><text x="128" y="184">Manusia</text><text x="205" y="184">Kayu api</text><text x="285" y="184">Kulat</text></g></svg>';
+
+/* M4: graf CO2 dalam rumah tanaman tertutup */
+var V_CO2H='<svg class="klv" viewBox="0 0 300 192" width="300">'
+ +'<line x1="50" y1="160" x2="285" y2="160" stroke="#334155" stroke-width="1.5"/><line x1="50" y1="20" x2="50" y2="160" stroke="#334155" stroke-width="1.5"/>'
+ +'<polyline points="80,70 140,145 200,85 260,35" fill="none" stroke="#2563eb" stroke-width="2.5"/>'
+ +'<g fill="#2563eb"><circle cx="80" cy="70" r="4"/><circle cx="140" cy="145" r="4"/><circle cx="200" cy="85" r="4"/><circle cx="260" cy="35" r="4"/></g>'
+ +'<g font-size="12" fill="#1e293b" text-anchor="middle"><text x="80" y="60">450</text><text x="140" y="135">300</text><text x="200" y="75">420</text><text x="260" y="25">520</text>'
+ +'<text x="80" y="176">06:00</text><text x="140" y="176">12:00</text><text x="200" y="176">18:00</text><text x="260" y="176">24:00</text><text x="168" y="190">Masa</text></g>'
+ +'<text x="16" y="90" font-size="11" fill="#334155" transform="rotate(-90 16 90)" text-anchor="middle">CO₂ (ppm)</text></svg>';
+
+/* M5: bahan api fosil */
+var V_FOSIL='<svg class="klv" viewBox="0 0 320 164" width="320">'+MK('kl2s22f','#334155')
+ +'<rect x="6" y="20" width="118" height="34" rx="8" fill="#fef3c7" stroke="#b45309"/><text x="65" y="41" text-anchor="middle" font-size="12" fill="#1e293b">Organisma mati</text>'
+ +'<rect x="196" y="20" width="118" height="34" rx="8" fill="#e5e7eb" stroke="#374151"/><text x="255" y="41" text-anchor="middle" font-size="12" fill="#1e293b">Bahan api fosil</text>'
+ +'<line x1="126" y1="37" x2="192" y2="37" stroke="#334155" stroke-width="2" marker-end="url(#kl2s22f)"/>'
+ +'<g font-size="11" fill="#475569" text-anchor="middle"><text x="160" y="70">tertimbus</text><text x="160" y="84">berjuta tahun</text></g>'
+ +'<line x1="255" y1="56" x2="255" y2="118" stroke="#334155" stroke-width="2" marker-end="url(#kl2s22f)"/>'+LT(277,88,'M')
+ +'<rect x="176" y="122" width="138" height="34" rx="8" fill="#e0f2fe" stroke="#0284c7"/><text x="245" y="143" text-anchor="middle" font-size="12" fill="#0c4a6e">CO₂ di atmosfera</text></svg>';
+
+/* M5: carta palang hakisan */
+var V_HAKIS='<svg class="klv" viewBox="0 0 300 192" width="300">'
+ +'<line x1="50" y1="160" x2="285" y2="160" stroke="#334155" stroke-width="1.5"/><line x1="50" y1="20" x2="50" y2="160" stroke="#334155" stroke-width="1.5"/>'
+ +'<rect x="70" y="40" width="44" height="120" fill="#d6b98c" stroke="#92400e"/><rect x="145" y="124" width="44" height="36" fill="#bef264" stroke="#4d7c0f"/><rect x="220" y="151" width="44" height="9" fill="#22c55e" stroke="#15803d"/>'
+ +'<g font-size="12" fill="#1e293b" text-anchor="middle"><text x="92" y="34">40</text><text x="167" y="118">12</text><text x="242" y="145">3</text>'
+ +'<text x="92" y="176">Tanah gondol</text><text x="167" y="176">Rumput</text><text x="242" y="176">Hutan</text><text x="168" y="190">Jenis penutup tanah</text></g>'
+ +'<text x="16" y="90" font-size="11" fill="#334155" transform="rotate(-90 16 90)" text-anchor="middle">Tanah terhakis (kg)</text></svg>';
+
+K.Q.push(
+/* ================= MODUL 1 (tambahan) ================= */
+{m:1,s:'2.2',t:'pilih',q:'Gas rumah hijau seperti karbon dioksida menyebabkan suhu bumi meningkat kerana gas itu …',o:['memerangkap haba yang dipancarkan oleh permukaan bumi','memantulkan semua cahaya matahari kembali ke angkasa','menghasilkan haba sendiri melalui tindak balas kimia','menebalkan lapisan awan yang menghalang hujan'],a:0,ex:'Cahaya matahari memanaskan bumi; bumi memancarkan haba. Gas rumah hijau memerangkap haba ini dalam atmosfera, jadi suhu bumi meningkat.'},
+{m:1,s:'2.2',t:'isi',q:'Peningkatan suhu purata bumi akibat kesan rumah hijau yang berlebihan dikenali sebagai pemanasan …',pre:'pemanasan',a:'global',ex:'Pemanasan global ialah kenaikan suhu purata bumi kerana terlalu banyak gas rumah hijau (terutamanya CO₂) memerangkap haba.'},
+{m:1,s:'2.2',t:'padan',q:'Padankan punca dengan kesannya.',p:[['Pembalakan di bukit','Hakisan tanah'],['Kilang bakar arang batu','CO₂ di udara bertambah'],['Suhu bumi meningkat','Ais di kutub mencair'],['Ais di kutub mencair','Aras laut naik']],ex:'Pokok yang ditebang tidak lagi mencengkam tanah (hakisan). Pembakaran bahan api fosil membebaskan CO₂. Suhu tinggi mencairkan ais di kutub, lalu aras laut naik.'},
+
+/* ================= MODUL 2 ================= */
+{m:2,s:'2.2',t:'pilih',q:'Kulat menguraikan daun mati di lantai hutan. Gas X digunakan dan gas Y dibebaskan dalam proses ini. Apakah X dan Y?',v:V_REPUT,o:['X: oksigen, Y: karbon dioksida','X: karbon dioksida, Y: oksigen','X: nitrogen, Y: oksigen','X: karbon dioksida, Y: nitrogen'],a:0,ex:'Pengurai (kulat dan bakteria) menggunakan oksigen untuk menguraikan bahan organik dan membebaskan karbon dioksida ke atmosfera.'},
+{m:2,s:'2.2',t:'isi',q:'Dalam fotosintesis, tumbuhan hijau menggunakan karbon dioksida, air dan tenaga cahaya untuk menghasilkan glukosa dan gas …',a:'oksigen|O2|O₂',ex:'Fotosintesis menyerap karbon dioksida dan membebaskan oksigen ke atmosfera. Proses ini menghubungkan kitar karbon dengan kitar oksigen.'},
+{m:2,s:'2.2',t:'garis',q:'Gariskan jawapan yang betul.',text:'Haba matahari menyebabkan air laut {*menyejat|memeluwap}. Wap air naik ke udara, {*menyejuk|memanas} dan membentuk awan.',ex:'Air laut menyejat apabila dipanaskan oleh matahari. Wap air yang naik menyejuk lalu terkondensasi menjadi titisan air yang membentuk awan.'},
+{m:2,s:'2.2',t:'padan',q:'Padankan peristiwa harian dengan proses dalam kitar air.',p:[['Baju basah kering di ampaian','Penyejatan'],['Cermin bilik mandi berkabus','Kondensasi'],['Hujan lebat di Ipoh','Kerpasan'],['Plastik pada daun berwap','Transpirasi']],ex:'Baju kering kerana air menyejat; cermin sejuk menyebabkan wap air terkondensasi; hujan ialah kerpasan; daun membebaskan wap air melalui stoma (transpirasi).'},
+{m:2,s:'2.2',t:'pilih',q:'Mengapakah lereng bukit yang pokoknya telah ditebang mudah mengalami tanah runtuh apabila hujan lebat?',o:['Tiada akar pokok untuk mencengkam tanah','Kadar fotosintesis di kawasan itu meningkat','Lebih banyak air diserap oleh daun','Pengurai di dalam tanah bertambah'],a:0,ex:'Akar pokok mencengkam tanah dan daun mengurangkan hentaman air hujan. Tanpa pokok, tanah mudah dihakis dan runtuh.'},
+{m:2,s:'2.2',t:'pilih',q:'Graf menunjukkan suhu purata bumi dari tahun 1960 hingga 2020. Ramalkan kesan jika trend ini berterusan.',v:V_SUHU,o:['Aras laut naik kerana ais di kutub mencair','Lebih banyak ais terbentuk di kutub','Kandungan karbon dioksida di atmosfera berkurang','Kadar penyejatan air laut berkurang'],a:0,ex:'Suhu bumi yang terus meningkat (pemanasan global) mencairkan ais di kutub, lalu aras laut naik dan kawasan pantai boleh dilanda banjir.'},
+{m:2,s:'2.2',t:'isi',q:'Petrol, arang batu dan gas asli terbentuk daripada sisa organisma purba. Bahan ini dikenali sebagai bahan api …',pre:'bahan api',a:'fosil',ex:'Bahan api fosil terbentuk daripada organisma mati yang tertimbus berjuta tahun. Pembakarannya membebaskan karbon dioksida.'},
+{m:2,s:'2.2',t:'garis',q:'Gariskan <b>semua</b> langkah yang membantu mengekalkan keseimbangan kitar karbon.',w:['Menanam pokok','Berkongsi kereta ke sekolah','Pembakaran terbuka sampah','Menggunakan panel suria','Membuka hutan untuk ladang'],a:[0,1,3],ex:'Menanam pokok menambah fotosintesis; berkongsi kereta dan tenaga suria mengurangkan pembakaran bahan api fosil. Pembakaran terbuka dan pembukaan hutan menambah CO₂.'},
+{m:2,s:'2.2',t:'padan',q:'Padankan proses dengan organisma atau benda yang menjalankannya.',p:[['Fotosintesis','Tumbuhan hijau'],['Pereputan','Bakteria dan kulat'],['Pembakaran','Enjin kereta']],ex:'Hanya tumbuhan hijau berfotosintesis. Bakteria dan kulat (pengurai) menjalankan pereputan. Enjin kereta membakar petrol.'},
+{m:2,s:'2.2',t:'pilih',q:'Ali meletakkan tumbuhan akuatik di dalam akuarium ikannya berhampiran tingkap. Apakah faedah utama tumbuhan itu kepada ikan?',v:V_AKUA,o:['Membekalkan oksigen melalui fotosintesis','Menyerap oksigen supaya air lebih bersih','Membekalkan karbon dioksida untuk ikan bernafas','Menyerap haba supaya air kekal sejuk'],a:0,ex:'Dalam cahaya, tumbuhan akuatik berfotosintesis dan membebaskan oksigen (gelembung gas) ke dalam air. Ikan menggunakan oksigen ini untuk respirasi.'},
+
+/* ================= MODUL 3 ================= */
+{m:3,s:'2.2',t:'pilih',q:'Rajah menunjukkan tiga cara wap air memasuki atmosfera. Apakah proses J, K dan L?',v:V_WAP,o:['J: transpirasi, K: respirasi, L: penyejatan','J: penyejatan, K: respirasi, L: transpirasi','J: transpirasi, K: kondensasi, L: penyejatan','J: fotosintesis, K: respirasi, L: kerpasan'],a:0,ex:'Tumbuhan membebaskan wap air melalui stoma (transpirasi), haiwan membebaskan wap air semasa respirasi, dan air tasik menyejat (penyejatan).'},
+{m:3,s:'2.2',t:'isi',q:'Proses dalam sel organisma yang menggunakan oksigen untuk membebaskan tenaga daripada makanan dan menghasilkan karbon dioksida ialah …',a:'respirasi|respirasi sel',ex:'Respirasi berlaku dalam semua organisma hidup: oksigen digunakan, manakala karbon dioksida dan wap air dibebaskan.'},
+{m:3,s:'2.2',t:'garis',q:'Sebuah kampung menanam 500 batang pokok di kawasan lapang. Gariskan jawapan yang betul.',text:'Kadar fotosintesis di kawasan itu akan {*bertambah|berkurang}. Kandungan karbon dioksida di udara akan {*berkurang|bertambah} dan kandungan oksigen akan {*bertambah|berkurang}.',ex:'Lebih banyak pokok bermakna lebih banyak fotosintesis: lebih banyak CO₂ diserap dan lebih banyak oksigen dibebaskan.'},
+{m:3,s:'2.2',t:'padan',q:'Padankan setiap benda dengan peranannya dalam kitar nutrien.',p:[['Kulat','Menguraikan bahan mati'],['Pokok getah','Membebaskan oksigen'],['Kereta','Membakar petrol'],['Matahari','Memanaskan air laut']],ex:'Kulat ialah pengurai; pokok berfotosintesis dan membebaskan oksigen; kereta membakar bahan api fosil; haba matahari menyebabkan penyejatan air laut.'},
+{m:3,s:'2.2',t:'pilih',q:'Rajah menunjukkan kesan rumah hijau. Apakah yang berlaku jika lapisan gas rumah hijau semakin tebal?',v:V_RH,o:['Lebih banyak haba terperangkap dan suhu bumi meningkat','Lebih banyak haba terlepas ke angkasa dan bumi menjadi sejuk','Cahaya matahari tidak dapat sampai ke bumi langsung','Tumbuhan berhenti menjalankan fotosintesis'],a:0,ex:'Lapisan gas rumah hijau yang lebih tebal memerangkap lebih banyak haba yang dipancarkan oleh bumi, menyebabkan pemanasan global.'},
+{m:3,s:'2.2',t:'pilih',q:'Rajah menunjukkan dua bukit selepas hujan lebat. Air sungai manakah lebih keruh dan mengapa?',v:V_BUKIT,o:['Sungai Q, kerana tiada akar tumbuhan mencengkam tanah','Sungai P, kerana daun yang gugur mencemarkan air','Sungai Q, kerana kadar transpirasi di bukit Q lebih tinggi','Sungai P, kerana pokok menyerap air hujan'],a:0,ex:'Bukit Q gondol, jadi air hujan menghakis tanah dan membawa lumpur ke sungai Q. Akar pokok di bukit P mencengkam tanah.'},
+{m:3,s:'2.2',t:'isi',q:'Bakteria dan kulat menguraikan tumbuhan dan haiwan yang mati lalu mengembalikan nutrien ke dalam tanah. Kumpulan organisma ini dipanggil …',a:'pengurai',ex:'Pengurai menguraikan organisma mati kepada bahan ringkas (nutrien) yang diserap semula oleh tumbuhan. Mereka juga membebaskan CO₂.'},
+{m:3,s:'2.2',t:'garis',q:'Gariskan <b>semua</b> proses yang membebaskan wap air ke atmosfera.',w:['Transpirasi','Penyejatan','Respirasi','Kondensasi','Kerpasan'],a:[0,1,2],ex:'Transpirasi, penyejatan dan respirasi membebaskan wap air. Kondensasi menukar wap air kepada titisan air; kerpasan membawa air turun ke bumi.'},
+{m:3,s:'2.2',t:'padan',q:'Padankan langkah dengan sebabnya.',p:[['Tanam pokok di tepi jalan','Menyerap CO₂'],['Tanam rumput di cerun','Kurangkan hakisan'],['Naik pengangkutan awam','Kurangkan asap kenderaan'],['Tadah air hujan','Jimatkan air paip']],ex:'Pokok menyerap CO₂ melalui fotosintesis; akar rumput mencengkam tanah; kurang kenderaan bermakna kurang pembakaran petrol; air hujan boleh digunakan untuk menyiram.'},
+{m:3,s:'2.2',t:'pilih',q:'Pilih <b>DUA</b> kesan pemanasan global.',o:['Aras laut naik','Cuaca melampau seperti kemarau panjang','Lapisan ais di kutub bertambah tebal','Suhu purata bumi menurun'],a:[0,1],ex:'Pemanasan global mencairkan ais di kutub (aras laut naik) dan mengubah iklim, menyebabkan cuaca melampau seperti kemarau dan banjir.'},
+
+/* ================= MODUL 4 ================= */
+{m:4,s:'2.2',t:'pilih',q:'Rajah menunjukkan kitar oksigen. Apakah proses yang diwakili oleh anak panah Y?',v:V_O2,o:['Pembakaran','Respirasi','Pereputan','Fotosintesis'],a:0,ex:'Kayu api yang terbakar menggunakan oksigen: pembakaran. W ialah fotosintesis (membebaskan oksigen), X respirasi dan Z pereputan oleh kulat.'},
+{m:4,s:'2.2',t:'isi',q:'Titisan air di dalam awan bergabung, menjadi berat lalu jatuh ke bumi sebagai hujan. Proses ini dipanggil …',a:'kerpasan|presipitasi',ex:'Kerpasan ialah air yang jatuh dari awan ke bumi dalam bentuk hujan (atau salji, hujan batu).'},
+{m:4,s:'2.2',t:'garis',q:'Gariskan jawapan yang betul.',text:'Bahan api fosil terbentuk daripada {*sisa organisma|batuan gunung berapi} yang tertimbus berjuta tahun. Pembakaran bahan api fosil {*membebaskan|menyerap} karbon dioksida.',ex:'Arang batu, petrol dan gas asli berasal daripada organisma purba. Karbon yang tersimpan di dalamnya dibebaskan sebagai CO₂ apabila dibakar.'},
+{m:4,s:'2.2',t:'padan',q:'Padankan istilah dengan maksudnya.',p:[['Pemanasan global','Suhu purata bumi naik'],['Kesan rumah hijau','Haba terperangkap di udara'],['Hakisan tanah','Lapisan atas tanah hanyut'],['Pembalakan','Pokok ditebang untuk kayu']],x:['Lapisan ozon menipis'],ex:'Kesan rumah hijau (haba terperangkap) yang berlebihan menyebabkan pemanasan global. Pembalakan berleluasa mendedahkan tanah kepada hakisan.'},
+{m:4,s:'2.2',t:'pilih',q:'Kandungan karbon dioksida di udara Kuala Lumpur lebih tinggi daripada di Taman Negara. Penjelasan yang paling sesuai ialah …',o:['banyak pembakaran bahan api oleh kenderaan dan kurang pokok untuk fotosintesis','banyak pengurai di bandar menguraikan sampah','haiwan di Taman Negara tidak menjalankan respirasi','suhu di bandar menghalang pembentukan karbon dioksida'],a:0,ex:'Di bandar, kenderaan dan kilang membakar bahan api fosil (membebaskan CO₂), dan pokok yang sedikit menyerap kurang CO₂ melalui fotosintesis.'},
+{m:4,s:'2.2',t:'pilih',q:'Graf menunjukkan kandungan CO₂ dalam sebuah rumah tanaman tertutup sepanjang hari. Mengapakah kandungan CO₂ paling rendah pada pukul 12:00 tengah hari?',v:V_CO2H,o:['Kadar fotosintesis paling tinggi kerana cahaya matahari terik','Tumbuhan berhenti menjalankan respirasi pada waktu siang','CO₂ terlepas keluar kerana suhu tinggi','Pengurai paling aktif pada waktu tengah hari'],a:0,ex:'Cahaya terik meningkatkan fotosintesis yang menyerap CO₂. Pada waktu malam tiada fotosintesis, tetapi respirasi berterusan, jadi CO₂ meningkat.'},
+{m:4,s:'2.2',t:'isi',q:'Lereng bukit dipotong menjadi tangga-tangga rata supaya air hujan tidak mengalir laju dan menghakis tanah. Kaedah ini dipanggil pembinaan …',pre:'pembinaan',a:'teres|cerun bertangga',ex:'Teres memperlahankan aliran air di lereng bukit, jadi kurang tanah dihakis.'},
+{m:4,s:'2.2',t:'garis',q:'Gariskan <b>semua</b> aktiviti yang meningkatkan kandungan karbon dioksida di atmosfera.',w:['Pembakaran terbuka sampah','Pembalakan haram','Menanam pokok bakau','Memandu kereta sendirian setiap hari','Berbasikal ke sekolah'],a:[0,1,3],ex:'Pembakaran sampah dan petrol membebaskan CO₂; pembalakan mengurangkan fotosintesis. Menanam bakau dan berbasikal membantu mengurangkan CO₂.'},
+{m:4,s:'2.2',t:'padan',q:'Padankan proses dalam kitar air dengan tempat ia berlaku.',p:[['Penyejatan','Permukaan laut'],['Transpirasi','Stoma daun'],['Kondensasi','Udara sejuk di langit'],['Kerpasan','Awan ke permukaan bumi']],ex:'Air laut menyejat di permukaan laut; transpirasi melalui stoma; wap air terkondensasi di udara sejuk membentuk awan; titisan air jatuh dari awan ke bumi (kerpasan).'},
+{m:4,s:'2.2',t:'pilih',q:'Kerajaan ingin mengurangkan pemanasan global. Cadangan manakah yang <b>paling</b> berkesan?',o:['Menggantikan stesen janakuasa arang batu dengan ladang solar','Membina lebih banyak lebuh raya','Menurunkan harga petrol','Membuka hutan simpan untuk perumahan'],a:0,ex:'Tenaga solar tidak membakar bahan api fosil, jadi kurang CO₂ dibebaskan. Pilihan lain menambah pembakaran bahan api atau mengurangkan pokok.'},
+
+/* ================= MODUL 5 ================= */
+{m:5,s:'2.2',t:'pilih',q:'Rajah menunjukkan sebahagian kitar karbon. Apakah proses M?',v:V_FOSIL,o:['Pembakaran','Pereputan','Respirasi','Fotosintesis'],a:0,ex:'Bahan api fosil (arang batu, petrol, gas asli) dibakar untuk tenaga. Pembakaran membebaskan karbon yang tersimpan sebagai CO₂.'},
+{m:5,s:'2.2',t:'isi',q:'Lengkapkan pernyataan tentang kitar oksigen.',text:'Oksigen dibebaskan ke atmosfera melalui {0}. Oksigen digunakan dalam respirasi, pembakaran dan {1} oleh bakteria dan kulat.',a:['fotosintesis','pereputan|penguraian'],ex:'Fotosintesis ialah satu-satunya proses yang membebaskan oksigen. Respirasi, pembakaran dan pereputan menggunakan oksigen.'},
+{m:5,s:'2.2',t:'garis',q:'Sebuah hutan yang luas ditebang. Gariskan jawapan yang betul.',text:'Kadar transpirasi di kawasan itu {*berkurang|bertambah}. Oleh itu, wap air di udara berkurang dan taburan hujan di kawasan itu {*berkurang|bertambah}.',ex:'Pokok membebaskan banyak wap air melalui transpirasi. Tanpa hutan, kurang wap air untuk membentuk awan, jadi hujan berkurang.'},
+{m:5,s:'2.2',t:'padan',q:'Padankan peristiwa dengan proses dalam kitar karbon dan oksigen.',p:[['Roti basi berkulat','Pereputan'],['Kayu api dibakar','Pembakaran'],['Atlet berlari','Respirasi'],['Padi di bawah matahari','Fotosintesis']],ex:'Kulat menguraikan roti (pereputan); kayu terbakar (pembakaran); atlet membebaskan tenaga (respirasi); padi menghasilkan makanan dalam cahaya (fotosintesis).'},
+{m:5,s:'2.2',t:'pilih',q:'Antara berikut, yang manakah <b>bukan</b> gas rumah hijau?',o:['Nitrogen','Karbon dioksida','Metana','Klorofluorokarbon (CFC)'],a:0,ex:'Karbon dioksida, metana dan CFC memerangkap haba (gas rumah hijau). Nitrogen ialah gas utama udara tetapi tidak memerangkap haba.'},
+{m:5,s:'2.2',t:'pilih',q:'Kumpulan Mei Ling menyukat jisim tanah yang dihakis dari tiga plot bercerun selepas hujan lebat. Apakah kesimpulan yang sesuai?',v:V_HAKIS,o:['Semakin banyak tumbuhan menutupi tanah, semakin sedikit hakisan','Semakin banyak tumbuhan, semakin banyak tanah terhakis','Jenis penutup tanah tidak mempengaruhi hakisan','Rumput lebih berkesan daripada hutan mencegah hakisan'],a:0,ex:'Tanah gondol paling banyak terhakis (40 kg), hutan paling sedikit (3 kg). Akar dan daun tumbuhan melindungi tanah daripada hakisan.'},
+{m:5,s:'2.2',t:'isi',q:'Sebatang pokok menyerap kira-kira 22 kg karbon dioksida setahun. Berapakah jisim karbon dioksida yang diserap oleh 50 batang pokok dalam setahun?',a:'1100',suf:'kg',ex:'50 × 22 kg = 1100 kg. Menanam lebih banyak pokok menyerap lebih banyak CO₂ melalui fotosintesis.'},
+{m:5,s:'2.2',t:'garis',q:'Gariskan <b>semua</b> amalan yang membantu memelihara sumber air dalam kitar air.',w:['Menadah air hujan untuk menyiram','Membiarkan paip bocor','Menanam pokok di kawasan tadahan air','Membuang sisa ke dalam sungai','Menutup paip semasa memberus gigi'],a:[0,2,4],ex:'Menadah air hujan dan menutup paip menjimatkan air; pokok di kawasan tadahan menyimpan air dalam tanah. Paip bocor membazir; sisa mencemarkan sungai.'},
+{m:5,s:'2.2',t:'padan',q:'Padankan gas dengan peranannya.',p:[['Oksigen','Digunakan dalam respirasi'],['Karbon dioksida','Bahan mentah fotosintesis'],['Wap air','Membentuk awan']],ex:'Oksigen digunakan dalam respirasi; tumbuhan menggunakan CO₂ untuk fotosintesis; wap air terkondensasi membentuk awan.'},
+{m:5,s:'2.2',t:'pilih',q:'Pilih <b>DUA</b> amalan di rumah yang mengurangkan pembebasan karbon dioksida.',o:['Menutup lampu apabila tidak digunakan','Menjadikan sisa dapur sebagai kompos','Membakar sampah di belakang rumah','Menghidupkan enjin kereta semasa menunggu'],a:[0,1],ex:'Kebanyakan elektrik dijana dengan membakar bahan api fosil, jadi jimat elektrik mengurangkan CO₂. Kompos mengelakkan pembakaran sampah.'}
+);
+})();
+
+/* KUIZLAH · BAB 2 · subtopik 2.3: tambahan Modul 1 + Modul 2–5 */
+(function(){
+var K=window.__KL[2];
+/* ---------- rajah SVG (id <marker> berawalan kl2s23) ---------- */
+/* Dua bekas lut sinar di atas kasa dawai (eksperimen kutu kayu). nL/nR = bilangan kutu kayu */
+function KUTU(lA,lB,bawahA,bawahB,warnaA,warnaB,nL,nR,tajuk){
+  var s='<svg class="klv" viewBox="0 0 320 190" width="320">';
+  function bekas(x0,label,bawah,warna,n){
+    var g='<rect x="'+(x0+8)+'" y="104" width="124" height="40" rx="8" fill="'+warna+'" stroke="#475569"/>'
+      +'<text x="'+(x0+70)+'" y="129" text-anchor="middle" font-size="11" fill="#1e293b">'+bawah+'</text>'
+      +'<path d="M'+(x0+12)+' 100 Q'+(x0+12)+' 34 '+(x0+70)+' 34 Q'+(x0+128)+' 34 '+(x0+128)+' 100 Z" fill="#e0f2fe" fill-opacity=".55" stroke="#0284c7" stroke-width="1.6"/>'
+      +'<text x="'+(x0+70)+'" y="54" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">'+label+'</text>';
+    for(var i=0;i<n;i++){var cx=x0+26+(i%5)*22,cy=92-Math.floor(i/5)*12;g+='<ellipse cx="'+cx+'" cy="'+cy+'" rx="7" ry="4" fill="#57534e"/>';}
+    return g;}
+  s+=bekas(10,lA,bawahA,warnaA,nL)+bekas(170,lB,bawahB,warnaB,nR);
+  s+='<line x1="14" y1="101" x2="306" y2="101" stroke="#334155" stroke-width="2" stroke-dasharray="3 2"/>';
+  s+='<text x="160" y="162" text-anchor="middle" font-size="11" fill="#475569">kasa dawai  ·  ◖ = kutu kayu</text>';
+  if(tajuk)s+='<text x="160" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">'+tajuk+'</text>';
+  return s+'</svg>';}
+
+/* Graf populasi mangsa (rusa) dan pemangsa (harimau) */
+var GRAF=(function(){
+  var r='',h='',x;
+  for(x=50;x<=300;x+=5){var t=(x-50)/125*2*Math.PI;r+=(x===50?'M':'L')+x+' '+(85-45*Math.sin(t)).toFixed(1)+' ';h+=(x===50?'M':'L')+x+' '+(128-18*Math.sin(t-1.1)).toFixed(1)+' ';}
+  return '<svg class="klv" viewBox="0 0 320 200" width="320"><defs><marker id="kl2s23ax" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#334155"/></marker></defs>'
+   +'<line x1="44" y1="165" x2="310" y2="165" stroke="#334155" stroke-width="2" marker-end="url(#kl2s23ax)"/><line x1="44" y1="165" x2="44" y2="18" stroke="#334155" stroke-width="2" marker-end="url(#kl2s23ax)"/>'
+   +'<path d="'+r+'" fill="none" stroke="#16a34a" stroke-width="2.6"/><path d="'+h+'" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-dasharray="7 4"/>'
+   +'<text x="177" y="185" text-anchor="middle" font-size="11" fill="#334155">Masa (tahun)</text><text x="20" y="92" text-anchor="middle" font-size="11" fill="#334155" transform="rotate(-90 20 92)">Saiz populasi</text>'
+   +'<line x1="150" y1="14" x2="172" y2="14" stroke="#16a34a" stroke-width="2.6"/><text x="176" y="18" font-size="11" fill="#1e293b">Rusa</text>'
+   +'<line x1="220" y1="14" x2="242" y2="14" stroke="#ea580c" stroke-width="2.6" stroke-dasharray="7 4"/><text x="246" y="18" font-size="11" fill="#1e293b">Harimau</text></svg>';})();
+
+/* Aras organisasi: P, Q, R */
+var ARAS='<svg class="klv" viewBox="0 0 320 200" width="320">'
+ +'<rect x="8" y="8" width="304" height="184" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>'
+ +'<circle cx="286" cy="34" r="14" fill="#fde047" stroke="#ca8a04"/><text x="286" y="62" text-anchor="middle" font-size="11" fill="#334155">cahaya</text>'
+ +'<path d="M20 176 q10 -8 20 0 t20 0 t20 0 t20 0" fill="none" stroke="#0284c7" stroke-width="2"/><text x="60" y="166" text-anchor="middle" font-size="11" fill="#334155">air</text>'
+ +'<text x="215" y="180" font-size="11" fill="#78350f">tanah, udara, suhu</text>'
+ +'<ellipse cx="148" cy="96" rx="118" ry="62" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6 4"/>'
+ +'<circle cx="92" cy="80" r="30" fill="#bbf7d0" stroke="#16a34a"/><text x="92" y="86" text-anchor="middle" font-size="15" fill="#166534">▲ ▲ ▲</text>'
+ +'<circle cx="168" cy="72" r="28" fill="#fed7aa" stroke="#ea580c"/><text x="168" y="78" text-anchor="middle" font-size="15" fill="#9a3412">● ●</text>'
+ +'<circle cx="150" cy="128" r="26" fill="#bfdbfe" stroke="#2563eb"/><text x="150" y="134" text-anchor="middle" font-size="15" fill="#1e40af">■ ■ ■</text>'
+ +'<line x1="70" y1="58" x2="40" y2="30" stroke="#334155"/><text x="34" y="28" text-anchor="end" font-size="14" font-weight="700" fill="#0f172a">P</text>'
+ +'<line x1="240" y1="128" x2="262" y2="140" stroke="#334155"/><text x="266" y="146" font-size="14" font-weight="700" fill="#0f172a">Q</text>'
+ +'<text x="300" y="104" text-anchor="end" font-size="14" font-weight="700" fill="#15803d">R</text>'
+ +'<text x="200" y="30" text-anchor="middle" font-size="10" fill="#475569">▲ ● ■ = spesies berbeza</text></svg>';
+
+/* Dulang empat bahagian (kutu kayu) */
+function PETAK(x,y,w,h,f,t1,t2,n){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'" stroke="#475569" stroke-width="1.5"/><text x="'+(x+w/2)+'" y="'+(y+22)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">'+t1+'</text><text x="'+(x+w/2)+'" y="'+(y+40)+'" text-anchor="middle" font-size="11" fill="#334155">'+t2+'</text><text x="'+(x+w/2)+'" y="'+(y+64)+'" text-anchor="middle" font-size="13" fill="#0f172a">'+n+' ekor</text>';}
+var DULANG='<svg class="klv" viewBox="0 0 320 190" width="320">'
+ +PETAK(20,10,140,80,'#cbd5e1','Gelap','+ kertas basah',13)+PETAK(160,10,140,80,'#e2e8f0','Gelap','+ kalsium klorida kontang',3)
+ +PETAK(20,90,140,80,'#fef9c3','Terang','+ kertas basah',3)+PETAK(160,90,140,80,'#fefce8','Terang','+ kalsium klorida kontang',1)
+ +'<text x="160" y="184" text-anchor="middle" font-size="11" fill="#475569">Bilangan kutu kayu selepas 30 minit (jumlah 20 ekor)</text></svg>';
+
+var V=window.KLV||{palang:function(){return '';},jadual:function(){return '';}};
+
+K.Q.push(
+/* ===================== MODUL 1 (tambahan) ===================== */
+{m:1,s:'2.3',t:'pilih',q:'Anak benih cili ditanam terlalu rapat di dalam satu batas. Anak-anak benih itu berebut cahaya, air dan nutrien. Apakah jenis interaksi ini?',o:['Persaingan intraspesies','Persaingan interspesies','Komensalisme','Mangsa-pemangsa'],a:0,ex:'Semua anak benih ialah cili (spesies yang sama) dan bersaing untuk faktor terhad yang sama, jadi ini persaingan intraspesies.'},
+
+/* ===================== MODUL 2 ===================== */
+{m:2,s:'2.3',t:'padan',q:'Sebuah paya bakau di Kuala Selangor. Padankan istilah dengan contohnya.',p:[['Habitat','Paya bakau itu'],['Populasi','Semua belacak di paya itu'],['Komuniti','Semua hidupan di paya itu'],['Ekosistem','Hidupan + air dan lumpur']],ex:'Habitat ialah tempat hidup. Populasi = satu spesies (belacak). Komuniti = semua populasi. Ekosistem = komuniti bersama persekitaran fizikal (air, lumpur).'},
+{m:2,s:'2.3',t:'isi',q:'Cacing tanah menggemburkan tanah dan membantu mengurai bahan organik. Peranan suatu organisma dalam habitatnya dikenali sebagai …',a:'niche|nic|nis|nich',ex:'Niche ialah peranan atau fungsi suatu organisma dalam habitatnya, termasuk apa yang dimakannya dan sumbangannya kepada ekosistem.'},
+{m:2,s:'2.3',t:'pilih',q:'Aina meletakkan 10 ekor kutu kayu dalam bekas yang separuhnya ditutup kain hitam. Graf menunjukkan bilangan kutu kayu di bahagian gelap. Apakah inferens yang paling sesuai?',v:V.palang([['0 min',5],['10 min',7],['20 min',9],['30 min',10]],{maks:10,langkah:2,paksi:'Bilangan',tajuk:'Kutu kayu di bahagian gelap'}),o:['Kutu kayu bergerak menjauhi cahaya kerana gemar tempat gelap','Kutu kayu memerlukan cahaya untuk bergerak','Kutu kayu bergerak secara rawak','Kutu kayu gemar tempat yang panas'],a:0,ex:'Bilangan di bahagian gelap bertambah dari 5 hingga 10 ekor: kutu kayu bergerak ke tempat gelap (menjauhi cahaya).'},
+{m:2,s:'2.3',t:'garis',q:'Gariskan <b>semua</b> komponen <b>biotik</b> dalam ekosistem sawah padi.',w:['Air sawah','Siput gondang','Lumpur','Pokok padi','Kelembapan udara','Bakteria'],a:[1,3,5],ex:'Komponen biotik ialah benda hidup: siput gondang, pokok padi dan bakteria. Air, lumpur dan kelembapan ialah komponen abiotik.'},
+{m:2,s:'2.3',t:'isi',q:'Penggunaan pemangsa semula jadi untuk mengawal populasi haiwan perosak dikenali sebagai kawalan …',a:'biologi',ex:'Kawalan biologi menggunakan pemangsa semula jadi (cth. burung hantu untuk tikus) dan bukan racun kimia.'},
+{m:2,s:'2.3',t:'pilih',q:'Antara pasangan organisma berikut, yang manakah menunjukkan <b>parasitisme</b>?',o:['Kutu dan kucing','Rama-rama dan bunga raya','Burung dan pokok tempat ia bersarang','Ikan badut dan anemon laut'],a:0,ex:'Kutu menghisap darah kucing: kutu mendapat manfaat, kucing dirugikan (+, −). Rama-rama dan ikan badut = mutualisme; burung bersarang = komensalisme.'},
+{m:2,s:'2.3',t:'padan',q:'Padankan ciri penyesuaian dengan fungsinya.',p:[['Bulu tebal beruang kutub','Menebat haba badan'],['Batang kaktus yang tebal','Menyimpan air'],['Bonggol unta','Menyimpan lemak'],['Akar pneumatofor bakau','Mendapat oksigen']],ex:'Bulu tebal mengurangkan kehilangan haba di tundra. Kaktus menyimpan air dalam batang. Bonggol unta menyimpan lemak. Pneumatofor (akar pernafasan) menyerap oksigen dari udara kerana lumpur kurang oksigen.'},
+{m:2,s:'2.3',t:'pilih',q:'Graf menunjukkan populasi rusa dan harimau di sebuah hutan. Mengapakah populasi harimau menurun selepas populasi rusa menurun?',v:GRAF,o:['Harimau kekurangan makanan','Harimau diburu oleh rusa','Bilangan pemangsa harimau bertambah','Rumput di hutan itu bertambah'],a:0,ex:'Rusa ialah mangsa (makanan) harimau. Apabila rusa berkurang, harimau kekurangan makanan, maka populasinya turut menurun selepas itu.'},
+{m:2,s:'2.3',t:'isi',q:'Burung hantu dan ular sama-sama memburu tikus di sawah. Persaingan antara dua spesies yang berbeza ini dikenali sebagai persaingan …',a:'interspesies|inter-spesies|antara spesies',ex:'Burung hantu dan ular ialah spesies berbeza yang bersaing untuk makanan yang sama, jadi ini persaingan interspesies.'},
+{m:2,s:'2.3',t:'garis',q:'Racun tikus disembur secara berlebihan di ladang kelapa sawit dan banyak burung hantu turut mati. Gariskan jawapan yang betul.',text:'Populasi burung hantu {*berkurang|bertambah}. Kaedah kimia ini {*mencemarkan|tidak mencemarkan} alam sekitar. Kaedah yang lebih mesra alam ialah {*kawalan biologi|menambah racun}.',ex:'Burung hantu mati kerana memakan tikus beracun. Racun mencemarkan alam sekitar; kawalan biologi (memelihara burung hantu) lebih mesra alam.'},
+
+/* ===================== MODUL 3 ===================== */
+{m:3,s:'2.3',t:'pilih',tetap:true,q:'Rajah menunjukkan organisma dalam sebuah hutan. P ialah satu bulatan, Q ialah garis putus-putus dan R ialah seluruh kotak. Apakah yang diwakili oleh P, Q dan R?',v:ARAS,o:['P: populasi, Q: komuniti, R: ekosistem','P: komuniti, Q: populasi, R: ekosistem','P: spesies, Q: ekosistem, R: komuniti','P: populasi, Q: ekosistem, R: habitat'],a:0,ex:'P mengandungi satu spesies sahaja (populasi). Q merangkumi semua populasi (komuniti). R ialah komuniti bersama cahaya, air, tanah dan udara (ekosistem).'},
+{m:3,s:'2.3',t:'isi',q:'Kucing parsi dan kucing siam boleh mengawan dan menghasilkan anak yang boleh membiak. Ini menunjukkan kedua-duanya daripada … yang sama.',a:'spesies',ex:'Organisma yang mempunyai ciri serupa dan boleh saling membiak untuk menghasilkan anak yang subur tergolong dalam spesies yang sama.'},
+{m:3,s:'2.3',t:'garis',q:'Hafiz mengkaji kesan kelembapan terhadap taburan kutu kayu. Bekas X berisi kalsium klorida kontang, bekas Y berisi air. Gariskan jawapan yang betul.',text:'Pemboleh ubah dimanipulasikan ialah {*kelembapan udara|bilangan kutu kayu}. Pemboleh ubah bergerak balas ialah {*bilangan kutu kayu dalam setiap bekas|jenis bekas}. Hipotesis: kutu kayu lebih banyak di tempat yang {*lembap|kering}.',ex:'Kelembapan diubah (dimanipulasikan) dan bilangan kutu kayu dalam setiap bekas diperhatikan (bergerak balas). Kutu kayu dijangka lebih banyak di tempat lembap.'},
+{m:3,s:'2.3',t:'pilih',q:'Rajah menunjukkan keputusan eksperimen selepas 30 minit. Mengapakah lebih banyak kutu kayu berada dalam bekas Y?',v:KUTU('X','Y','kalsium klorida','air','#f1f5f9','#bfdbfe',2,8,''),o:['Tempat lembap mengurangkan kehilangan air dari badannya','Bekas Y lebih terang','Bekas Y lebih panas','Kalsium klorida kontang membunuh kutu kayu'],a:0,ex:'Kutu kayu mudah kehilangan air dari badannya. Udara lembap di atas air (bekas Y) mengelakkan badannya menjadi kering.'},
+{m:3,s:'2.3',t:'padan',q:'Padankan ciri haiwan dengan kepentingannya kepada habitat.',p:[['Kaki berselaput itik','Berenang dalam air'],['Telinga besar musang fenek','Membebaskan haba badan'],['Bulu putih beruang kutub','Menyamar di salji'],['Kaki unta lebar dan leper','Berjalan di atas pasir']],ex:'Selaput kaki membantu itik berenang. Telinga besar musang fenek di gurun membebaskan haba. Bulu putih menyamar di salji. Kaki unta yang lebar tidak tenggelam dalam pasir.'},
+{m:3,s:'2.3',t:'garis',q:'Gariskan jawapan yang betul.',text:'Interaksi rapat antara dua organisma yang berlainan spesies dan hidup bersama dikenali sebagai {*simbiosis|persaingan}. Dalam {*mutualisme|parasitisme}, kedua-dua organisma mendapat manfaat.',ex:'Simbiosis merangkumi mutualisme (+,+), komensalisme (+,0) dan parasitisme (+,−). Hanya mutualisme memberi manfaat kepada kedua-duanya.'},
+{m:3,s:'2.3',t:'pilih',q:'Pilih <b>DUA</b> contoh komensalisme.',o:['Burung bersarang di dahan pokok','Orkid tumbuh pada batang pokok untuk mendapat cahaya','Lintah menghisap darah kerbau','Lebah menghisap nektar bunga'],a:[0,1],ex:'Burung dan orkid mendapat manfaat tanpa merugikan pokok (+,0). Lintah = parasitisme; lebah dan bunga = mutualisme.'},
+{m:3,s:'2.3',t:'padan',q:'Padankan faktor terhad dengan situasi persaingan.',p:[['Cahaya','Anak pokok di bawah kanopi'],['Pasangan','Rusa jantan bertarung'],['Ruang hidup','Teritip berebut batu'],['Air','Unta berkumpul di oasis']],ex:'Anak pokok yang terlindung bersaing untuk cahaya. Rusa jantan bertarung untuk pasangan. Teritip berebut tempat melekat (ruang). Haiwan gurun berkumpul di oasis untuk air.'},
+{m:3,s:'2.3',t:'pilih',q:'Harimau di sebuah hutan diburu sehingga hampir pupus. Apakah kesan yang paling mungkin?',o:['Populasi babi hutan bertambah dan merosakkan tanaman kebun berhampiran','Populasi babi hutan berkurang','Populasi rumput di hutan bertambah','Tiada kesan kepada ekosistem itu'],a:0,ex:'Harimau ialah pemangsa babi hutan. Tanpa pemangsa, babi hutan bertambah, kekurangan makanan di hutan dan masuk ke kebun. Keseimbangan ekosistem terganggu.'},
+{m:3,s:'2.3',t:'isi',q:'Petani di Kedah melepaskan itik ke dalam sawah untuk memakan siput gondang emas yang merosakkan anak padi. Kaedah ini dikenali sebagai kawalan …',a:'biologi',ex:'Itik ialah pemangsa semula jadi siput gondang emas. Menggunakan pemangsa untuk mengawal perosak ialah kawalan biologi.'},
+
+/* ===================== MODUL 4 ===================== */
+{m:4,s:'2.3',t:'garis',q:'Gariskan <b>semua</b> contoh <b>populasi</b>.',w:['Semua ikan tilapia dalam sebuah kolam','Semua haiwan di Zoo Negara','Semua pokok getah di sebuah ladang','Semua tumbuhan di hutan simpan','Semua siput gondang di sebuah sawah'],a:[0,2,4],ex:'Populasi ialah organisma sama spesies di habitat yang sama (tilapia, pokok getah, siput gondang). Semua haiwan atau semua tumbuhan terdiri daripada banyak spesies.'},
+{m:4,s:'2.3',t:'isi',q:'Sungai yang jernih ialah tempat tinggal semula jadi ikan kelah. Tempat tinggal semula jadi suatu organisma dikenali sebagai …',a:'habitat',ex:'Habitat ialah tempat atau persekitaran di mana suatu organisma hidup secara semula jadi.'},
+{m:4,s:'2.3',t:'pilih',q:'Rajah menunjukkan keputusan eksperimen kutu kayu selepas 30 minit. Apakah hipotesis yang sesuai?',v:KUTU('J','K','air 45 °C','air 28 °C','#fecaca','#bfdbfe',2,8,'J dan K mempunyai keadaan gelap dan lembap yang sama'),o:['Kutu kayu lebih banyak di tempat bersuhu rendah berbanding bersuhu tinggi','Kutu kayu lebih banyak di tempat terang berbanding gelap','Semakin banyak kutu kayu, semakin tinggi suhu air','Air panas menyebabkan kutu kayu membiak'],a:0,ex:'Hipotesis mengaitkan pemboleh ubah dimanipulasikan (suhu) dengan bergerak balas (bilangan kutu kayu): lebih banyak kutu kayu di tempat bersuhu rendah.'},
+{m:4,s:'2.3',t:'pilih',q:'Lumut tumbuh dengan banyak di bahagian tembok yang lembap dan teduh. Faktor abiotik manakah yang paling mempengaruhi taburan lumut?',o:['Kelembapan dan keamatan cahaya','Bilangan haiwan pemangsa','Persaingan dengan semut','Bilangan kulat'],a:0,ex:'Kelembapan dan cahaya ialah faktor abiotik (bukan hidup). Pemangsa, semut dan kulat ialah faktor biotik.'},
+{m:4,s:'2.3',t:'padan',q:'Padankan pasangan organisma dengan jenis interaksinya.',p:[['Ikan badut dan anemon laut','Mutualisme'],['Kutu dan anjing','Parasitisme'],['Burung dan sarang di pokok','Komensalisme'],['Ular dan katak','Mangsa-pemangsa']],ex:'Ikan badut dilindungi anemon dan membersihkannya (+,+). Kutu menghisap darah anjing (+,−). Burung bersarang tanpa merugikan pokok (+,0). Ular memburu katak.'},
+{m:4,s:'2.3',t:'isi',q:'Dua ekor kucing jantan berebut makanan dan pasangan. Persaingan antara individu daripada spesies yang sama dikenali sebagai persaingan …',a:'intraspesies|intra-spesies|dalam spesies',ex:'Kedua-dua kucing daripada spesies yang sama, jadi persaingan ini ialah persaingan intraspesies.'},
+{m:4,s:'2.3',t:'pilih',q:'Burung hantu dilepaskan di sebuah ladang kelapa sawit pada awal tahun 2020. Carta menunjukkan populasi tikus di ladang itu. Apakah kesimpulan yang sesuai?',v:V.palang([['2019',800],['2020',500],['2021',300],['2022',250]],{maks:800,langkah:200,paksi:'Bilangan tikus',tajuk:'Populasi tikus di ladang'}),o:['Kawalan biologi berkesan mengurangkan populasi tikus','Burung hantu menambah populasi tikus','Burung hantu menghapuskan semua tikus dengan serta-merta','Populasi tikus tidak dipengaruhi oleh pemangsa'],a:0,ex:'Populasi tikus menurun secara beransur-ansur dari 800 kepada 250 selepas burung hantu dilepaskan. Kawalan biologi berkesan tetapi mengambil masa dan tidak menghapuskan semua tikus.'},
+{m:4,s:'2.3',t:'garis',q:'Arnab dilepaskan di sebuah pulau yang tiada musang atau helang. Gariskan jawapan yang betul.',text:'Populasi arnab bertambah dengan cepat kerana {*tiada pemangsa|banyak pemangsa}. Lama-kelamaan, rumput menjadi {*berkurang|bertambah} dan arnab bersaing untuk {*makanan|cahaya}.',ex:'Tanpa pemangsa, arnab membiak dengan cepat. Rumput dimakan sehingga berkurang, lalu arnab bersaing sesama sendiri untuk makanan (faktor terhad).'},
+{m:4,s:'2.3',t:'isi',q:'Semasa ribut pasir di gurun, unta boleh menutup lubang …nya untuk menghalang pasir masuk. (satu perkataan)',a:'hidung',ex:'Unta boleh menutup lubang hidungnya dan mempunyai bulu mata yang panjang untuk melindungi diri daripada pasir.'},
+{m:4,s:'2.3',t:'padan',q:'Padankan perubahan dalam ekosistem dengan kesannya.',p:[['Hutan ditebang','Gajah masuk ke kampung'],['Kemarau panjang','Rumput layu dan mati'],['Wabak penyakit','Jangkitan merebak'],['Makanan berlimpah','Kadar kelahiran naik']],ex:'Gajah kehilangan habitat lalu berhijrah ke kampung. Kemarau mengurangkan air untuk tumbuhan. Penyakit merebak dan mengurangkan populasi. Makanan berlimpah menambah kelahiran.'},
+
+/* ===================== MODUL 5 ===================== */
+{m:5,s:'2.3',t:'pilih',q:'Antara berikut, yang manakah contoh <b>komuniti</b>?',o:['Semua organisma di sebuah taman bunga','Semua burung merpati di sebuah dataran','Sebatang pokok mangga','Tanah dan air di sebuah taman'],a:0,ex:'Komuniti ialah beberapa populasi organisma berbeza yang hidup bersama dalam satu habitat. Burung merpati sahaja = populasi; tanah dan air = komponen abiotik.'},
+{m:5,s:'2.3',t:'garis',q:'Gariskan jawapan yang betul.',text:'Sebuah ekosistem terdiri daripada komponen {*biotik|abiotik} seperti tumbuhan dan haiwan, serta komponen {*abiotik|biotik} seperti suhu, cahaya dan pH tanah.',ex:'Komponen biotik ialah organisma hidup, manakala komponen abiotik ialah faktor fizikal bukan hidup seperti suhu, cahaya dan pH tanah.'},
+{m:5,s:'2.3',t:'pilih',q:'Siti meletakkan 20 ekor kutu kayu di tengah dulang empat bahagian. Berdasarkan keputusan, kutu kayu paling gemar keadaan …',v:DULANG,o:['gelap dan lembap','terang dan kering','gelap dan kering','terang dan lembap'],a:0,ex:'Bahagian gelap dengan kertas basah (gelap dan lembap) mempunyai paling banyak kutu kayu (13 ekor). Kalsium klorida kontang menjadikan udara kering.'},
+{m:5,s:'2.3',t:'isi',q:'Dalam eksperimen kesan cahaya terhadap taburan kutu kayu, satu bekas ditutup kain hitam. Pemboleh ubah dimanipulasikan ialah …',a:'cahaya|keamatan cahaya|kehadiran cahaya',ex:'Penyelidik mengubah keadaan cahaya (gelap atau terang), jadi cahaya ialah pemboleh ubah dimanipulasikan.'},
+{m:5,s:'2.3',t:'padan',q:'Padankan habitat dengan organisma yang menyesuaikan diri untuk hidup di situ.',p:[['Gurun','Kaktus'],['Tundra','Rusa kutub'],['Hutan hujan tropika','Rafflesia'],['Paya bakau','Belacak']],ex:'Kaktus tahan kering (gurun). Rusa kutub berbulu tebal (tundra). Rafflesia hidup di hutan lembap tropika. Belacak boleh bernafas di udara dan hidup di lumpur paya bakau.'},
+{m:5,s:'2.3',t:'isi',q:'Cacing pita hidup di dalam usus manusia dan menyerap makanan yang telah dicerna. Manusia itu menjadi lemah. Namakan jenis interaksi ini.',a:'parasitisme|simbiosis parasitisme',ex:'Cacing pita mendapat manfaat manakala manusia dirugikan (+, −). Ini ialah parasitisme.'},
+{m:5,s:'2.3',t:'garis',q:'Helang memburu ular di sebuah hutan. Gariskan jawapan yang betul.',text:'Dalam interaksi ini, helang ialah {*pemangsa|mangsa}. Jika populasi ular berkurang, populasi helang akan {*berkurang|bertambah} kerana kekurangan {*makanan|cahaya}.',ex:'Helang (pemangsa) memakan ular (mangsa). Apabila ular berkurang, helang kekurangan makanan dan populasinya turut menurun.'},
+{m:5,s:'2.3',t:'padan',q:'Padankan organisma dengan nichenya (peranan dalam ekosistem).',p:[['Cacing tanah','Menggemburkan tanah'],['Lebah','Mendebungakan bunga'],['Kulat','Mengurai bahan mati'],['Pokok padi','Menghasilkan makanan']],ex:'Setiap organisma mempunyai niche: cacing menggemburkan tanah, lebah mendebungakan bunga, kulat (pengurai) mengurai bahan mati, dan pokok padi (pengeluar) menghasilkan makanan melalui fotosintesis.'},
+{m:5,s:'2.3',t:'pilih',q:'Carta menunjukkan populasi rusa di sebuah pulau. Populasi menurun dengan mendadak pada tahun 2021. Antara berikut, yang manakah boleh menyebabkannya?',v:V.palang([['2018',120],['2019',160],['2020',200],['2021',90]],{maks:200,langkah:50,paksi:'Bilangan rusa',tajuk:'Populasi rusa di pulau'}),o:['Wabak penyakit merebak dalam kalangan rusa','Pemangsa rusa diburu sehingga berkurang','Rumput tumbuh subur selepas musim hujan','Ruang hidup di pulau itu bertambah'],a:0,ex:'Wabak penyakit menyebabkan ramai rusa mati. Pilihan lain (kurang pemangsa, makanan banyak, ruang bertambah) akan menambah populasi.'},
+{m:5,s:'2.3',t:'isi',q:'Burung hantu digunakan sebagai kawalan biologi di sebuah ladang kelapa sawit. Jika semua burung hantu itu mati diracun, populasi tikus di ladang itu akan …',a:'bertambah|meningkat|naik',ex:'Burung hantu ialah pemangsa tikus. Tanpa pemangsa, tikus membiak dengan banyak dan populasinya bertambah.'}
+);
+})();
+
+/* KUIZLAH · BAB 2 · subtopik 2.4: tambahan Modul 1 + Modul 2–5
+   Peranan manusia dalam mengekalkan keseimbangan alam (PDF 30–31 + Nota Grafik PDF 3). */
+(function(){
+var K=window.__KL[2];
+var MK=function(id){return '<defs><marker id="'+id+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#334155"/></marker></defs>';};
+var RAIN=function(x0,x1,y){var s='<g stroke="#60a5fa" stroke-width="2">';for(var x=x0;x<=x1;x+=22){s+='<line x1="'+x+'" y1="'+y+'" x2="'+(x-5)+'" y2="'+(y+12)+'"/>';}return s+'</g>';};
+var TREE=function(x,y){return '<rect x="'+(x-3)+'" y="'+(y-14)+'" width="6" height="14" fill="#92400e"/><circle cx="'+x+'" cy="'+(y-22)+'" r="12" fill="#4ade80" stroke="#15803d"/>';};
+
+/* M1: lereng bukit ditarah */
+var S_BUKIT='<svg class="klv" viewBox="0 0 300 170" width="300">'+RAIN(20,290,8)
+ +'<path d="M0 165V70Q50 44 110 54L132 56L168 122H300V165Z" fill="#d6b88a" stroke="#92400e" stroke-width="1.5"/>'
+ +'<g fill="#92400e"><rect x="30" y="54" width="6" height="8"/><rect x="62" y="48" width="6" height="8"/><rect x="96" y="49" width="6" height="8"/></g>'
+ +'<g stroke="#64748b" fill="#e2e8f0"><rect x="186" y="100" width="34" height="22"/><path d="M182 100L203 84L224 100Z" fill="#fca5a5"/><rect x="240" y="100" width="34" height="22"/><path d="M236 100L257 84L278 100Z" fill="#fca5a5"/></g>'
+ +'<g font-size="12" fill="#1e293b"><text x="62" y="92" text-anchor="middle">tunggul pokok</text><text x="118" y="140" text-anchor="middle">lereng ditarah</text><text x="230" y="146" text-anchor="middle">taman perumahan</text><text x="150" y="34">hujan lebat berhari-hari</text></g></svg>';
+
+/* M1: alat penghalau burung (Jom Reka Cipta) */
+var S_BOTOL=function(){var s='<svg class="klv" viewBox="0 0 300 170" width="300"><g stroke="#92400e" stroke-width="5"><line x1="20" y1="30" x2="20" y2="150"/><line x1="280" y1="30" x2="280" y2="150"/></g><line x1="20" y1="36" x2="280" y2="36" stroke="#a16207" stroke-width="2"/>';
+ [70,150,230].forEach(function(x){s+='<line x1="'+x+'" y1="36" x2="'+x+'" y2="56" stroke="#a16207"/><path d="M'+(x-4)+' 56h8v10q8 4 8 14v26h-24v-26q0-10 8-14Z" fill="#86efac" fill-opacity="0.8" stroke="#15803d"/>';});
+ [110,190].forEach(function(x){s+='<line x1="'+x+'" y1="36" x2="'+x+'" y2="72" stroke="#a16207"/><rect x="'+(x-4)+'" y="72" width="8" height="20" fill="#94a3b8" stroke="#475569"/><rect x="'+(x-7)+'" y="68" width="14" height="6" fill="#64748b"/>';});
+ s+='<g stroke="#16a34a" stroke-width="2">';for(var x=30;x<280;x+=12){s+='<line x1="'+x+'" y1="165" x2="'+(x+4)+'" y2="138"/>';}s+='</g>';
+ s+='<g font-size="12" fill="#1e293b" text-anchor="middle"><text x="70" y="124">botol kaca</text><text x="110" y="106">bolt</text><text x="150" y="22">tali</text><text x="250" y="124">angin ⇢</text></g></svg>';return s;}();
+
+/* M2: hujan asid */
+var S_ASID='<svg class="klv" viewBox="0 0 300 165" width="300">'+MK('kl2s24a')
+ +'<rect x="20" y="95" width="70" height="55" fill="#cbd5e1" stroke="#475569"/><rect x="62" y="40" width="14" height="55" fill="#94a3b8" stroke="#475569"/>'
+ +'<g fill="#9ca3af" fill-opacity="0.8"><circle cx="72" cy="30" r="10"/><circle cx="86" cy="20" r="12"/><circle cx="104" cy="16" r="10"/></g>'
+ +'<line x1="118" y1="20" x2="170" y2="24" stroke="#334155" stroke-width="1.8" marker-end="url(#kl2s24a)"/>'
+ +'<g fill="#e2e8f0" stroke="#64748b"><ellipse cx="225" cy="26" rx="52" ry="18"/></g>'+RAIN(190,262,52)
+ +'<path d="M150 150Q225 118 298 150Z" fill="#7dd3fc" stroke="#0284c7"/>'
+ +'<g font-size="12" fill="#1e293b" text-anchor="middle"><text x="55" y="160">kilang</text><text x="140" y="44">gas X</text><text x="225" y="30">awan</text><text x="232" y="160">tasik</text></g></svg>';
+
+/* M2: pembalakan di hulu sungai */
+var S_HULU='<svg class="klv" viewBox="0 0 300 160" width="300">'+RAIN(20,180,6)
+ +'<path d="M0 150V60Q70 30 150 70Q200 96 220 120H0Z" fill="#d6b88a" stroke="#92400e"/>'
+ +'<g fill="#92400e"><rect x="40" y="46" width="6" height="8"/><rect x="85" y="42" width="6" height="8"/><rect x="130" y="56" width="6" height="8"/></g>'
+ +'<path d="M150 112Q210 120 300 112V150H150Z" fill="#a16207" fill-opacity="0.7" stroke="#78350f"/>'
+ +'<g font-size="12" fill="#1e293b" text-anchor="middle"><text x="80" y="90">kawasan pembalakan</text><text x="235" y="138">sungai keruh</text><text x="240" y="30">hujan</text></g></svg>';
+
+/* M2: IPU */
+var IPU=KLV.palang([['Isnin',45],['Selasa',88],['Rabu',165],['Khamis',230],['Jumaat',120]],{langkah:50,paksi:'Bacaan IPU',tajuk:'Hari'});
+
+/* M3: data CO2 dan suhu */
+var CO2=KLV.jadual([['Tahun','CO₂ di udara (ppm)','Suhu purata Bumi (°C)'],['1960','317','14.0'],['1980','339','14.3'],['2000','370','14.6'],['2020','413','15.0']]);
+
+/* M3: hutan vs bandar */
+var S_BANDAR=function(){var s='<svg class="klv" viewBox="0 0 320 165" width="320">'+MK('kl2s24b')+RAIN(14,140,6)+RAIN(176,306,6);
+ s+='<rect x="0" y="110" width="150" height="40" fill="#d6b88a" stroke="#92400e"/>'+TREE(30,110)+TREE(75,110)+TREE(120,110);
+ s+='<g stroke="#2563eb" stroke-width="1.8" marker-end="url(#kl2s24b)"><line x1="52" y1="114" x2="52" y2="140"/><line x1="98" y1="114" x2="98" y2="140"/></g>';
+ s+='<rect x="170" y="110" width="150" height="40" fill="#9ca3af" stroke="#475569"/><g fill="#e2e8f0" stroke="#64748b"><rect x="180" y="50" width="34" height="60"/><rect x="226" y="66" width="30" height="44"/><rect x="268" y="40" width="40" height="70"/></g>';
+ s+='<g stroke="#2563eb" stroke-width="1.8" marker-end="url(#kl2s24b)"><line x1="186" y1="116" x2="236" y2="116"/><line x1="250" y1="116" x2="300" y2="116"/></g>';
+ s+='<g font-size="12" fill="#1e293b" text-anchor="middle" font-weight="bold"><text x="75" y="164">A: hutan</text><text x="245" y="164">B: bandar (konkrit)</text></g></svg>';return s;}();
+
+/* M3: eksperimen hakisan */
+var S_DULANG=function(){var s='<svg class="klv" viewBox="0 0 320 170" width="320">';
+ [[20,'P'],[180,'Q']].forEach(function(d){var x=d[0];
+  s+=RAIN(x+12,x+110,4)+'<path d="M'+x+' 60L'+(x+110)+' 90L'+(x+110)+' 100L'+x+' 70Z" fill="#a16207" stroke="#78350f"/>';
+  if(d[1]==='P'){s+='<g stroke="#16a34a" stroke-width="2">';for(var i=6;i<108;i+=8){var y=60+i*30/110;s+='<line x1="'+(x+i)+'" y1="'+y+'" x2="'+(x+i+2)+'" y2="'+(y-10)+'"/>';}s+='</g>';}
+  s+='<path d="M'+(x+96)+' 112h36v44h-36Z" fill="#e0f2fe" stroke="#0284c7"/><rect x="'+(x+97)+'" y="'+(d[1]==='P'?150:134)+'" width="34" height="'+(d[1]==='P'?5:21)+'" fill="#a16207"/>';
+  s+='<text x="'+(x+40)+'" y="128" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e293b">'+d[1]+'</text>';});
+ s+='<g font-size="11" fill="#1e293b" text-anchor="middle"><text x="60" y="148">tanah + rumput</text><text x="220" y="148">tanah sahaja</text><text x="160" y="40">air disiram (sama isi padu)</text></g></svg>';return s;}();
+
+/* M4: baja ke tasik */
+var S_TASIK='<svg class="klv" viewBox="0 0 300 160" width="300">'+MK('kl2s24c')
+ +'<path d="M0 150V60Q60 50 120 90L150 120H0Z" fill="#bbf7d0" stroke="#15803d"/>'
+ +'<g stroke="#16a34a" stroke-width="2"><line x1="20" y1="70" x2="20" y2="56"/><line x1="45" y1="66" x2="45" y2="52"/><line x1="70" y1="68" x2="70" y2="54"/><line x1="95" y1="78" x2="95" y2="64"/></g>'
+ +'<rect x="28" y="88" width="30" height="30" rx="4" fill="#fef3c7" stroke="#a16207"/><text x="43" y="107" font-size="11" text-anchor="middle" fill="#1e293b">baja</text>'
+ +'<line x1="80" y1="102" x2="160" y2="126" stroke="#334155" stroke-width="1.8" marker-end="url(#kl2s24c)"/>'
+ +'<path d="M140 150Q220 112 300 150Z" fill="#7dd3fc" stroke="#0284c7"/><path d="M176 134Q220 122 266 134" stroke="#22c55e" stroke-width="6" fill="none"/>'
+ +'<g font-size="12" fill="#1e293b" text-anchor="middle"><text x="70" y="30">ladang</text><text x="225" y="112">lapisan alga</text><text x="112" y="140">air hujan</text></g></svg>';
+
+/* M4: rantai makanan, harimau pupus */
+var BX=function(cx,t,f){return '<rect x="'+(cx-40)+'" y="40" width="80" height="28" rx="6" fill="'+f+'" stroke="#64748b"/><text x="'+cx+'" y="59" text-anchor="middle" font-size="12" fill="#1e293b">'+t+'</text>';};
+var S_HARIMAU='<svg class="klv" viewBox="0 0 320 100" width="320">'+MK('kl2s24d')
+ +'<g stroke="#334155" stroke-width="1.8" marker-end="url(#kl2s24d)"><line x1="90" y1="54" x2="114" y2="54"/><line x1="200" y1="54" x2="224" y2="54"/></g>'
+ +BX(46,'Tumbuhan','#bbf7d0')+BX(158,'Rusa','#bfdbfe')+BX(270,'Harimau','#fde68a')
+ +'<g stroke="#dc2626" stroke-width="3" stroke-opacity="0.6"><line x1="232" y1="36" x2="308" y2="72"/><line x1="308" y1="36" x2="232" y2="72"/></g>'
+ +'<text x="316" y="92" font-size="12" text-anchor="end" fill="#dc2626">diburu hingga pupus</text><text x="160" y="22" font-size="11" text-anchor="middle" fill="#475569">→ : dimakan oleh</text></svg>';
+
+/* M4: kualiti air sungai */
+var SUNGAI=KLV.jadual([['Stesen','Kawasan','Oksigen terlarut (mg/L)'],['Hulu','Hutan simpan','7.5'],['Tengah','Ladang sayur','4.0'],['Hilir','Kawasan kilang','1.5']]);
+
+/* M5: penghalau burung dengan CD */
+var S_CD=function(){var s='<svg class="klv" viewBox="0 0 300 160" width="300"><g stroke="#92400e" stroke-width="5"><line x1="20" y1="30" x2="20" y2="140"/><line x1="280" y1="30" x2="280" y2="140"/></g><line x1="20" y1="36" x2="280" y2="36" stroke="#a16207" stroke-width="2"/>';
+ [80,150,220].forEach(function(x){s+='<line x1="'+x+'" y1="36" x2="'+x+'" y2="62" stroke="#a16207"/><circle cx="'+x+'" cy="80" r="18" fill="#e2e8f0" stroke="#64748b"/><circle cx="'+x+'" cy="80" r="4" fill="#fff" stroke="#64748b"/><g stroke="#facc15" stroke-width="2"><line x1="'+(x+20)+'" y1="68" x2="'+(x+28)+'" y2="62"/><line x1="'+(x+22)+'" y1="80" x2="'+(x+32)+'" y2="80"/></g>';});
+ s+='<g fill="none" stroke="#475569" stroke-width="2"><path d="M110 16q6-6 12 0q6-6 12 0"/><path d="M180 12q5-5 10 0q5-5 10 0"/></g>';
+ s+='<g fill="#4ade80" stroke="#15803d"><ellipse cx="60" cy="140" rx="16" ry="9"/><ellipse cx="110" cy="140" rx="16" ry="9"/><ellipse cx="160" cy="140" rx="16" ry="9"/><ellipse cx="210" cy="140" rx="16" ry="9"/><ellipse cx="255" cy="140" rx="14" ry="9"/></g>';
+ s+='<text x="150" y="118" font-size="12" text-anchor="middle" fill="#1e293b">CD lama berkilat (berpusing ditiup angin)</text></svg>';return s;}();
+
+/* M5: aras laut naik */
+var S_LAUT='<svg class="klv" viewBox="0 0 300 160" width="300">'
+ +'<path d="M0 150V100H120L150 150Z" fill="#d6b88a" stroke="#92400e"/>'
+ +'<g stroke="#64748b" fill="#e2e8f0"><rect x="30" y="72" width="30" height="28"/><path d="M26 72L45 58L64 72Z" fill="#fca5a5"/><rect x="76" y="76" width="26" height="24"/><path d="M72 76L89 64L106 76Z" fill="#fca5a5"/></g>'
+ +'<rect x="110" y="112" width="190" height="38" fill="#7dd3fc" fill-opacity="0.7"/><rect x="0" y="94" width="300" height="56" fill="#38bdf8" fill-opacity="0.25"/>'
+ +'<g stroke-dasharray="6 4" stroke-width="2"><line x1="110" y1="112" x2="300" y2="112" stroke="#0369a1"/><line x1="0" y1="94" x2="300" y2="94" stroke="#dc2626"/></g>'
+ +'<g fill="#f8fafc" stroke="#475569"><rect x="250" y="14" width="10" height="60" rx="5"/></g><rect x="252" y="30" width="6" height="44" fill="#ef4444"/><circle cx="255" cy="76" r="7" fill="#ef4444"/>'
+ +'<g font-size="12" fill="#1e293b"><text x="160" y="130">aras laut dahulu</text><text x="140" y="88" fill="#dc2626">aras laut dijangka</text><text x="196" y="30">suhu ↑</text><text x="20" y="50">kampung pesisir</text></g></svg>';
+
+/* M5: kertas dikumpul */
+var KERTAS=KLV.palang([['2 Amanah',50],['2 Bestari',40],['2 Cekal',30]],{langkah:10,paksi:'Kertas (kg)',tajuk:'Kelas'});
+
+K.Q.push(
+/* ===== MODUL 1 (tambahan: 3) ===== */
+{m:1,s:'2.4',t:'pilih',q:'Lereng bukit ditarah dan pokoknya ditebang untuk membina rumah. Apakah bencana yang <b>paling mungkin</b> berlaku selepas hujan lebat berhari-hari?',v:S_BUKIT,o:['Tanah runtuh','Jerebu','Hujan asid','Eutrofikasi'],a:0,ex:'Tanpa akar pokok yang mencengkam tanah, tanah di lereng curam menjadi tepu air dan mudah runtuh.'},
+{m:1,s:'2.4',t:'isi',q:'Pembukaan hutan untuk ladang memusnahkan habitat harimau Malaya. Jika berterusan, spesies ini akan mengalami … (satu perkataan, huruf pertama <b>k</b>).',a:'kepupusan|pupus',ex:'Haiwan yang kehilangan habitat, makanan dan tempat membiak akan berkurang sehingga tiada lagi, iaitu kepupusan.'},
+{m:1,s:'2.4',t:'pilih',q:'Pak Samad menggantung botol kaca dan bolt pada tali di sawahnya untuk menghalau burung pipit. Mengapakah alat ini lebih mesra alam berbanding menyembur racun?',v:S_BOTOL,o:['Bunyi lagaan botol dan bolt yang ditiup angin menghalau burung tanpa mencemarkan air dan tanah','Alat ini membunuh semua burung pipit dengan cepat','Alat ini menambah nutrien kepada tanah sawah','Alat ini membebaskan gas yang beracun kepada burung'],a:0,ex:'Angin menggerakkan botol dan bolt sehingga berlaga dan berbunyi, lalu burung takut. Tiada bahan kimia digunakan, jadi organisma lain dan sumber air tidak terjejas.'},
+
+/* ===== MODUL 2 ===== */
+{m:2,s:'2.4',t:'pilih',q:'Gas X daripada cerobong kilang larut dalam titisan air di awan dan menghasilkan hujan asid. Apakah gas X?',v:S_ASID,o:['Sulfur dioksida','Oksigen','Helium','Wap air'],a:0,ex:'Sulfur dioksida (dan nitrogen oksida) larut dalam air hujan membentuk asid. Hujan asid menjadikan tasik berasid dan memudaratkan hidupan akuatik.'},
+{m:2,s:'2.4',t:'isi',q:'Nutrien daripada baja yang berlebihan masuk ke dalam tasik lalu alga membiak dengan terlalu pesat. Fenomena ini dikenali sebagai … (huruf pertama <b>e</b>).',a:'eutrofikasi|eutrophication',ex:'Eutrofikasi ialah pertumbuhan pesat alga akibat nutrien berlebihan (nitrat, fosfat). Apabila alga mati dan diuraikan, oksigen terlarut berkurang.'},
+{m:2,s:'2.4',t:'padan',q:'Padankan warna tong kitar semula dengan bahan yang dimasukkan.',p:[['Tong biru','Kertas dan kotak'],['Tong coklat','Botol kaca'],['Tong oren','Plastik dan tin']],x:['Sisa makanan'],ex:'Di Malaysia: biru untuk kertas, coklat untuk kaca, oren untuk plastik dan logam (tin aluminium). Sisa makanan sesuai dijadikan kompos.'},
+{m:2,s:'2.4',t:'garis',q:'Gariskan jawapan yang betul.',text:'Menanam semula pokok bakau di pantai yang telah musnah ialah contoh {*pemuliharaan|pemeliharaan}. Mewartakan Taman Negara supaya hutannya tidak diteroka ialah contoh {*pemeliharaan|pemuliharaan}.',ex:'Pemuliharaan = memulihkan sesuatu yang telah rosak. Pemeliharaan = melindungi sesuatu yang masih baik supaya tidak rosak atau pupus.'},
+{m:2,s:'2.4',t:'pilih',q:'Apakah maksud <b>pembangunan lestari</b>?',o:['Pembangunan yang memenuhi keperluan masa kini tanpa menjejaskan keperluan generasi akan datang','Pembangunan secepat mungkin untuk meningkatkan ekonomi','Menghentikan semua pembangunan supaya alam tidak terganggu','Membina bandar baharu hanya di kawasan hutan'],a:0,ex:'Pembangunan lestari mengimbangi kemajuan dengan penjagaan alam sekitar supaya sumber alam masih ada untuk generasi akan datang.'},
+{m:2,s:'2.4',t:'padan',q:'Padankan jenis pencemaran dengan contoh puncanya.',p:[['Pencemaran udara','Asap ekzos kenderaan'],['Pencemaran air','Sisa kilang ke sungai'],['Pencemaran tanah','Tapak sampah haram'],['Pencemaran bunyi','Bunyi jentera binaan']],ex:'Asap ekzos mencemarkan udara; sisa kilang mencemarkan sungai; sampah yang dibuang merata-rata mencemarkan tanah; bunyi bising jentera ialah pencemaran bunyi.'},
+{m:2,s:'2.4',t:'isi',q:'Graf menunjukkan bacaan Indeks Pencemar Udara (IPU) di sebuah bandar semasa jerebu. Murid tidak dibenarkan beraktiviti di luar jika IPU melebihi 100. Berapa harikah murid tidak dibenarkan beraktiviti di luar?',v:IPU,suf:'hari',a:'3|tiga',ex:'IPU melebihi 100 pada Rabu (165), Khamis (230) dan Jumaat (120), iaitu 3 hari. Jerebu berpunca terutamanya daripada pembakaran terbuka dan kebakaran hutan.'},
+{m:2,s:'2.4',t:'garis',q:'Gariskan <b>semua</b> gas rumah hijau.',w:['Karbon dioksida','Metana','Oksigen','Nitrogen','Klorofluorokarbon (CFC)'],a:[0,1,4],ex:'Karbon dioksida, metana dan CFC memerangkap haba di atmosfera. Oksigen dan nitrogen bukan gas rumah hijau.'},
+{m:2,s:'2.4',t:'pilih',q:'Selepas pembalakan di kawasan hulu, air sungai menjadi keruh dan sungai semakin cetek. Apakah sebabnya?',v:S_HULU,o:['Tanah yang terdedah terhakis dan dibawa air hujan ke dalam sungai','Hujan asid melarutkan batu di dasar sungai','Alga membiak dengan pesat di dalam sungai','Ikan yang mati mereput di dasar sungai'],a:0,ex:'Tanpa pokok, titisan hujan menghakis tanah yang terdedah. Lumpur dibawa ke sungai, menjadikan air keruh dan mendap di dasar sungai (sungai cetek, mudah banjir).'},
+{m:2,s:'2.4',t:'pilih',q:'Majlis bandaran mahu membina taman perumahan baharu. Cadangan manakah yang <b>paling lestari</b>?',o:['Mengekalkan kawasan hijau dan membina kolam takungan air hujan','Menebang semua pokok dan menurap seluruh kawasan dengan konkrit','Membina rumah di tebing sungai supaya sisa mudah dibuang','Membakar sisa binaan di tapak projek'],a:0,ex:'Kawasan hijau membantu air meresap ke dalam tanah dan menyerap CO₂, manakala kolam takungan mengurangkan banjir kilat. Pilihan lain mencemarkan atau merosakkan alam.'},
+
+/* ===== MODUL 3 ===== */
+{m:3,s:'2.4',t:'pilih',q:'Jadual menunjukkan kepekatan karbon dioksida (CO₂) di udara dan suhu purata Bumi. Apakah inferens yang <b>paling sesuai</b>?',v:CO2,o:['Peningkatan CO₂ di udara menyebabkan suhu purata Bumi meningkat','Peningkatan suhu Bumi menyebabkan CO₂ di udara berkurang','CO₂ tidak mempengaruhi suhu Bumi','Suhu Bumi menurun apabila CO₂ bertambah'],a:0,ex:'Kedua-dua nilai meningkat bersama. CO₂ ialah gas rumah hijau yang memerangkap haba, jadi semakin banyak CO₂, semakin panas Bumi (pemanasan global).'},
+{m:3,s:'2.4',t:'isi',q:'Kawasan seperti Taman Negara dan hutan simpan yang diwartakan oleh kerajaan untuk melindungi flora dan fauna dikenali sebagai kawasan … (huruf pertama <b>p</b>).',a:'perlindungan|dilindungi|terlindung',ex:'Di kawasan perlindungan, pembalakan, pemburuan dan pembangunan dikawal supaya habitat dan biodiversiti terpelihara.'},
+{m:3,s:'2.4',t:'padan',q:'Padankan masalah alam sekitar dengan punca utamanya.',p:[['Tanah runtuh','Lereng bukit ditarah'],['Jerebu','Kebakaran hutan'],['Eutrofikasi','Baja larut ke tasik'],['Penipisan lapisan ozon','Penggunaan CFC']],x:['Penanaman pokok'],ex:'Lereng tanpa pokok mudah runtuh; kebakaran hutan menghasilkan asap dan jerebu; baja menyuburkan alga; CFC memusnahkan ozon. Menanam pokok membaiki alam.'},
+{m:3,s:'2.4',t:'garis',q:'Amalan 3R: gariskan jawapan yang betul.',text:'Membeli barang yang kurang pembungkusan ialah amalan {*kurangkan|kitar semula}. Menjadikan botol plastik terpakai sebagai pasu bunga ialah amalan {*guna semula|kurangkan}. Menghantar surat khabar lama ke pusat pengumpulan untuk diproses semula ialah amalan {*kitar semula|guna semula}.',ex:'Kurangkan = elak menghasilkan sisa; guna semula = gunakan barang sekali lagi tanpa diproses; kitar semula = bahan diproses di kilang menjadi barang baharu.'},
+{m:3,s:'2.4',t:'pilih',q:'Antara berikut, aktiviti manakah yang boleh menyebabkan kepupusan hidupan liar?<br>I &nbsp;Pemburuan haram<br>II &nbsp;Pemusnahan habitat<br>III &nbsp;Mewujudkan hutan simpan',o:['I dan II sahaja','I dan III sahaja','II dan III sahaja','I, II dan III'],a:0,tetap:true,ex:'Pemburuan haram dan pemusnahan habitat mengurangkan populasi hidupan liar. Hutan simpan pula melindungi habitat, jadi mencegah kepupusan.'},
+{m:3,s:'2.4',t:'isi',q:'Lengkapkan nama akta di Malaysia yang melindungi haiwan liar daripada diburu dan diperdagangkan secara haram.',pre:'Akta',suf:'Hidupan Liar 2010',a:'Pemuliharaan',ex:'Akta Pemuliharaan Hidupan Liar 2010 mengawal pemburuan, penyimpanan dan perdagangan hidupan liar seperti harimau, tapir dan penyu.'},
+{m:3,s:'2.4',t:'pilih',q:'Hujan yang sama lebat turun di kawasan A dan B. Mengapakah banjir kilat lebih kerap berlaku di kawasan B?',v:S_BANDAR,o:['Permukaan konkrit menghalang air meresap ke dalam tanah, jadi air larian bertambah','Hujan sentiasa lebih lebat di kawasan bandar','Bangunan menghasilkan banyak wap air','Air hujan di kawasan bandar lebih berat'],a:0,ex:'Di hutan, air hujan meresap ke dalam tanah dan diserap akar. Di bandar, konkrit dan jalan berturap tidak telap air, jadi air mengalir di permukaan dan melimpahi longkang.'},
+{m:3,s:'2.4',t:'padan',q:'Padankan amalan pertanian dengan kebaikannya kepada alam sekitar.',p:[['Kawalan biologi','Kurang racun perosak'],['Guna baja ikut sukatan','Kurang eutrofikasi'],['Tanam secara berteres','Kurang hakisan tanah']],x:['Lebih banyak jerebu'],ex:'Pemangsa semula jadi menggantikan racun; baja yang tidak berlebihan tidak larut ke sungai; teres di cerun memperlahankan air larian dan mengurangkan hakisan.'},
+{m:3,s:'2.4',t:'garis',q:'Gariskan <b>semua</b> kesan hujan asid.',w:['Bangunan dan patung marmar terhakis','Air tasik menjadi berasid dan ikan mati','Daun pokok rosak','Alga membiak dengan pesat','Aras laut meningkat'],a:[0,1,2],ex:'Asid bertindak balas dengan marmar/batu kapur, mengasidkan tasik dan merosakkan daun. Alga membiak pesat ialah eutrofikasi; aras laut naik akibat pemanasan global.'},
+{m:3,s:'2.4',t:'pilih',q:'Air disiram sama banyak pada dulang P dan Q. Bikar di bawah Q mengumpul lebih banyak tanah. Apakah <b>pemboleh ubah dimanipulasikan</b>?',v:S_DULANG,o:['Kehadiran rumput pada tanah','Isi padu air yang disiram','Jisim tanah yang terhakis','Kecondongan dulang'],a:0,ex:'Yang sengaja diubah ialah ada atau tiada rumput. Jisim tanah terhakis ialah pemboleh ubah bergerak balas; isi padu air dan kecondongan dimalarkan.'},
+
+/* ===== MODUL 4 ===== */
+{m:4,s:'2.4',t:'pilih',q:'Baja dari ladang dibawa air hujan ke dalam tasik. Antara berikut, urutan manakah yang betul?<br>I &nbsp;Nutrien dalam air bertambah<br>II &nbsp;Alga membiak dengan pesat<br>III &nbsp;Alga mati dan diuraikan oleh bakteria<br>IV &nbsp;Oksigen terlarut berkurang dan ikan mati',v:S_TASIK,o:['I → II → III → IV','I → III → II → IV','II → I → IV → III','I → IV → II → III'],a:0,tetap:true,ex:'Nutrien menyuburkan alga (I → II). Alga yang mati diuraikan oleh bakteria yang menggunakan banyak oksigen (III), jadi oksigen terlarut berkurang dan ikan mati (IV).'},
+{m:4,s:'2.4',t:'isi',q:'Tahap kualiti udara di Malaysia, misalnya semasa jerebu, dilaporkan menggunakan bacaan IPU, iaitu Indeks Pencemar …',a:'udara',ex:'IPU = Indeks Pencemar Udara. Semakin tinggi bacaan IPU, semakin tidak sihat udara (melebihi 100 dikira tidak sihat).'},
+{m:4,s:'2.4',t:'padan',q:'Padankan kawasan perlindungan dengan perkara utama yang dilindungi.',p:[['Taman Negara Pahang','Hutan hujan tropika'],['Taman Laut Pulau Redang','Terumbu karang'],['Hutan Simpan Matang','Hutan paya bakau'],['Sepilok, Sabah','Orang utan']],x:['Gurun pasir'],ex:'Taman Negara melindungi hutan hujan tropika; Taman Laut Redang melindungi terumbu karang; Matang (Perak) ialah hutan bakau; Sepilok memulihkan orang utan.'},
+{m:4,s:'2.4',t:'garis',q:'Gariskan jawapan yang betul.',text:'Penebangan hutan secara besar-besaran {*meningkatkan|mengurangkan} kandungan karbon dioksida di udara kerana {*kurang|lebih} pokok menjalankan fotosintesis.',ex:'Pokok menyerap CO₂ semasa fotosintesis. Apabila hutan ditebang (dan dibakar), CO₂ yang diserap berkurang dan CO₂ di udara bertambah.'},
+{m:4,s:'2.4',t:'pilih',q:'Antara berikut, yang manakah contoh <b>pemeliharaan</b>?',o:['Mengharamkan pemburuan penyu dan pengutipan telurnya','Menanam semula hutan yang telah terbakar','Membersihkan sungai yang telah tercemar','Memulihkan bekas tanah lombong'],a:0,ex:'Pemeliharaan melindungi sesuatu yang masih ada supaya tidak rosak atau pupus. Tiga pilihan lain memulihkan kawasan yang sudah rosak, iaitu pemuliharaan.'},
+{m:4,s:'2.4',t:'isi',q:'Gas rumah hijau yang dibebaskan oleh sawah padi, ternakan lembu dan tapak pelupusan sampah ialah … (huruf pertama <b>m</b>).',a:'metana|methane|CH4|CH₄',ex:'Metana terhasil apabila bahan organik diuraikan tanpa oksigen (sawah, perut lembu, sampah tertimbus). Metana memerangkap haba dengan kuat.'},
+{m:4,s:'2.4',t:'pilih',q:'Harimau di sebuah hutan diburu sehingga pupus. Apakah kesannya terhadap ekosistem hutan itu?',v:S_HARIMAU,o:['Populasi rusa bertambah, lalu tumbuhan di hutan berkurang','Populasi rusa berkurang kerana kekurangan makanan','Populasi rusa dan tumbuhan tidak berubah','Populasi tumbuhan bertambah dengan banyak'],a:0,ex:'Tanpa pemangsa, rusa membiak dengan banyak dan memakan lebih banyak tumbuhan. Keseimbangan ekosistem terganggu.'},
+{m:4,s:'2.4',t:'padan',q:'Padankan akta di Malaysia dengan tujuannya.',p:[['Akta Kualiti Alam Sekeliling 1974','Kawal pencemaran'],['Akta Pemuliharaan Hidupan Liar 2010','Lindungi haiwan liar'],['Akta Perhutanan Negara 1984','Urus hutan simpan']],x:['Kawal harga barang'],ex:'Akta Kualiti Alam Sekeliling mengawal pencemaran; Akta Pemuliharaan Hidupan Liar melindungi hidupan liar; Akta Perhutanan Negara mengurus hutan simpanan kekal.'},
+{m:4,s:'2.4',t:'garis',q:'Gariskan <b>semua</b> amalan yang mengurangkan jerebu.',w:['Melarang pembakaran terbuka','Membakar sampah di belakang rumah','Menggunakan pengangkutan awam','Membuka tanah dengan membakar hutan','Memadam kebakaran tanah gambut dengan segera'],a:[0,2,4],ex:'Jerebu terdiri daripada asap dan zarah halus daripada pembakaran. Kurangkan pembakaran terbuka, asap kenderaan dan kebakaran gambut. Membakar sampah atau hutan menambah jerebu.'},
+{m:4,s:'2.4',t:'pilih',q:'Jadual menunjukkan oksigen terlarut di tiga stesen sebatang sungai. Apakah inferens yang <b>paling sesuai</b>?',v:SUNGAI,o:['Sisa daripada ladang dan kilang mengurangkan oksigen terlarut dalam sungai','Air sungai di stesen hilir paling bersih','Hutan simpan di hulu mencemarkan sungai','Oksigen terlarut sentiasa bertambah apabila air mengalir ke hilir'],a:0,ex:'Oksigen terlarut paling tinggi di hutan dan menurun di kawasan ladang dan kilang. Bahan pencemar (baja, sisa organik) menyebabkan bakteria menggunakan oksigen, jadi ikan sukar hidup di hilir.'},
+
+/* ===== MODUL 5 ===== */
+{m:5,s:'2.4',t:'pilih',q:'Aina menggantung CD lama pada tali di kebun sayurnya untuk menghalau burung tanpa racun. Bagaimanakah alat ini berfungsi?',v:S_CD,o:['Cahaya matahari yang dipantulkan oleh CD yang berpusing menakutkan burung','CD membebaskan bahan kimia yang meracuni burung','CD menarik pemangsa burung ke kebun','CD menyerap bunyi di kebun'],a:0,ex:'CD berkilat memantulkan cahaya yang berkelip apabila ditiup angin, lalu burung takut. Kaedah ini tidak mencemarkan alam dan juga mengamalkan guna semula.'},
+{m:5,s:'2.4',t:'isi',q:'Sisa dapur seperti kulit buah dan sayur boleh diuraikan menjadi baja … supaya sampah di tapak pelupusan berkurang. (huruf pertama <b>k</b>)',a:'kompos',ex:'Pengurai menguraikan sisa organik menjadi kompos yang menyuburkan tanah. Sampah berkurang dan penggunaan baja kimia juga berkurang.'},
+{m:5,s:'2.4',t:'padan',q:'Padankan sumber dengan bahan pencemar utama yang dibebaskan.',p:[['Ekzos kenderaan','Karbon monoksida'],['Peti sejuk lama','CFC'],['Tapak pelupusan sampah','Metana'],['Stesen janakuasa arang batu','Sulfur dioksida']],x:['Oksigen'],ex:'Pembakaran tidak lengkap dalam enjin menghasilkan karbon monoksida; peti sejuk lama membebaskan CFC; sampah reput tanpa oksigen menghasilkan metana; arang batu mengandungi sulfur.'},
+{m:5,s:'2.4',t:'garis',q:'Sebuah hutan ditebang untuk membina bandar baharu. Gariskan jawapan yang betul.',text:'Air larian hujan {*bertambah|berkurang} dan risiko banjir kilat {*meningkat|menurun}. Suhu di kawasan itu menjadi lebih {*tinggi|rendah} kerana kurang pokok yang meneduhkan.',ex:'Konkrit tidak telap air, jadi air larian bertambah dan banjir kilat mudah berlaku. Pokok yang tinggal sedikit tidak dapat meneduhkan dan menyejukkan kawasan, jadi bandar lebih panas.'},
+{m:5,s:'2.4',t:'pilih',q:'Mengapakah hutan hujan tropika di Malaysia perlu dipelihara?',o:['Hutan ialah habitat pelbagai spesies dan sumber ubat-ubatan','Hutan membebaskan sulfur dioksida ke udara','Hutan menambah karbon dioksida di atmosfera','Hutan menyebabkan banjir kilat'],a:0,ex:'Hutan menyokong biodiversiti, membekalkan sumber ubat, menyerap CO₂ dan membebaskan oksigen, serta mengurangkan hakisan dan banjir.'},
+{m:5,s:'2.4',t:'isi',q:'Graf menunjukkan jisim kertas yang dikumpul untuk dikitar semula. Jika setiap 60 kg kertas yang dikitar semula dapat menyelamatkan sebatang pokok, berapakah bilangan pokok yang diselamatkan?',v:KERTAS,suf:'batang',a:'2|dua',ex:'Jumlah kertas = 50 + 40 + 30 = 120 kg. 120 ÷ 60 = 2 batang pokok. Kitar semula kertas mengurangkan penebangan pokok.'},
+{m:5,s:'2.4',t:'pilih',q:'Rajah menunjukkan sebuah kampung di pesisir pantai. Mengapakah kampung ini dijangka ditenggelami air laut pada masa hadapan?',v:S_LAUT,o:['Pemanasan global mencairkan ais di kutub, lalu aras laut naik','Hujan asid melarutkan pasir di pantai','Lapisan ozon yang tebal memantulkan air laut','Eutrofikasi menambah isi padu air laut'],a:0,ex:'Gas rumah hijau menaikkan suhu Bumi. Ais di kutub (Greenland dan Antartika) cair dan air laut mengembang, jadi aras laut naik dan kawasan pesisir yang rendah ditenggelami.'},
+{m:5,s:'2.4',t:'padan',q:'Padankan masalah alam sekitar dengan kesannya kepada manusia.',p:[['Jerebu','Asma dan sakit mata'],['Air sungai tercemar','Penyakit taun'],['Hujan asid','Bangunan terhakis'],['Banjir kilat','Harta benda rosak']],x:['Kulit lebih sihat'],ex:'Zarah jerebu merengsakan saluran pernafasan dan mata; air tercemar membawa bakteria taun; asid menghakis bangunan; banjir merosakkan rumah dan kenderaan.'},
+{m:5,s:'2.4',t:'garis',q:'Tasik Chini tercemar akibat perlombongan dan pembalakan di sekelilingnya. Gariskan <b>semua</b> langkah pemuliharaan yang sesuai.',w:['Menanam semula pokok di sekeliling tasik','Menghentikan perlombongan berhampiran tasik','Membuang sisa lombong ke dalam tasik','Memantau kualiti air tasik secara berkala','Membuka lebih banyak ladang di tebing tasik'],a:[0,1,3],ex:'Menanam pokok mengurangkan hakisan, menghentikan perlombongan menghalang lumpur dan bahan kimia masuk ke tasik, dan pemantauan menilai pemulihan. Dua pilihan lain menambah pencemaran.'},
+{m:5,s:'2.4',t:'pilih',q:'Sebuah syarikat ingin membina kilang di tepi sungai. Syarat manakah yang <b>paling penting</b> untuk memastikan pembangunan lestari?',o:['Menjalankan Penilaian Kesan kepada Alam Sekeliling (EIA) dan merawat sisa sebelum dilepaskan','Membina kilang secepat mungkin tanpa sebarang kajian','Membuang sisa ke sungai pada waktu malam','Menebang semua pokok di tebing sungai untuk tapak letak kereta'],a:0,ex:'EIA mengkaji kesan projek terhadap alam sebelum dibina, dan sisa yang dirawat tidak mencemarkan sungai. Pembangunan diteruskan tanpa merosakkan alam untuk generasi akan datang.'}
+);
+})();
+
+/* susun: Modul 1→5, kemudian ikut subtopik (stabil) */
+(function(){var K=window.__KL[2],ix={};K.SUBS.forEach(function(s,i){ix[s[0]]=i;});K.Q.sort(function(a,b){return ((a.m||1)-(b.m||1))||((ix[a.s]||0)-(ix[b.s]||0));});})();
 
 </script>
 <script>
@@ -1855,25 +2396,39 @@ const units=Object.keys(DATA).map(Number).filter(u=>DATA[u]&&DATA[u].Q&&DATA[u].
 let room=null,meta=null,players={},unsub=[],sortBy='skor';
 
 /* ---------- pilih unit / soalan ---------- */
-const uSel=$('gUnit'),sSel=$('gSub');
+const uSel=$('gUnit'),sSel=$('gSub'),mSel=$('gMod');
 uSel.innerHTML=units.map(u=>`<option value="${u}"> ${LAB} ${u}: ${TITLES[u]||''}</option>`).join('');
-function fillSub(){const D=DATA[+uSel.value];if(!D)return;const c=s=>D.Q.filter(q=>s==='all'||q.s===s).length;
-  sSel.innerHTML=`<option value="all">Semua soalan (${D.Q.length})</option>`+D.SUBS.map(([v,l])=>c(v)?`<option value="${v}">${esc(l)} (${c(v)})</option>`:'').join('')+
+/* Modul 1–5 = set soalan berbeza (q.m; tiada = Modul 1) */
+const modOf=q=>q.m||1;
+const modsOf=D=>[...new Set(D.Q.map(modOf))].sort((a,b)=>a-b);
+function fillMod(){const D=DATA[+uSel.value];if(!D)return;const ms=modsOf(D),cur=+mSel.value||1;
+  mSel.innerHTML=ms.map(m=>`<option value="${m}">Modul ${m} (${D.Q.filter(q=>modOf(q)===m).length} soalan)</option>`).join('');
+  mSel.value=String(ms.includes(cur)?cur:ms[0]);$('gModBox').hidden=ms.length<2;}
+function fillSub(){const D=DATA[+uSel.value];if(!D)return;const md=+mSel.value||1,MQ=D.Q.filter(q=>modOf(q)===md),c=s=>MQ.filter(q=>s==='all'||q.s===s).length;
+  sSel.innerHTML=`<option value="all">Semua soalan (${MQ.length})</option>`+D.SUBS.map(([v,l])=>c(v)?`<option value="${v}">${esc(l)} (${c(v)})</option>`:'').join('')+
     (c('UASA')?`<option value="UASA">Gaya UASA (${c('UASA')})</option>`:'');}
-function prevLink(){$('gPrev').href=new URL(window.__MURID_REL||'index.html',location.href).href+'?pratonton='+uSel.value+'&sub='+encodeURIComponent(sSel.value)+'&masa='+$('gTmr').value;}
+/* Pemasa: 'qN' = N saat setiap soalan · 'jN' = kira detik keseluruhan N saat (rentak murid) · '0' = tiada */
+const tmrOf=v=>{v=String(v);if(v[0]==='j')return {tmr:0,tjum:+v.slice(1)||0};if(v[0]==='q')return {tmr:+v.slice(1)||0,tjum:0};return {tmr:+v||0,tjum:0};};
+function prevLink(){const t=tmrOf($('gTmr').value);$('gPrev').href=new URL(window.__MURID_REL||'index.html',location.href).href+'?pratonton='+uSel.value+'&modul='+(mSel.value||1)+'&sub='+encodeURIComponent(sSel.value)+'&masa='+t.tmr+'&jum='+t.tjum;}
+function paceTmr(){const guru=$('gPace').value==='guru',s=$('gTmr');
+  s.querySelectorAll('option[value^="j"]').forEach(o=>o.disabled=guru);
+  if(guru&&s.value[0]==='j')s.value='q60';}
 const LSP='st2-langsung-guru-rentak';
-try{const p=JSON.parse(localStorage.getItem(LSP)||'{}');if(p.pace)$('gPace').value=p.pace;if(p.tmr!=null)$('gTmr').value=String(p.tmr);}catch(e){}
-$('gPace').onchange=$('gTmr').onchange=()=>{localStorage.setItem(LSP,JSON.stringify({pace:$('gPace').value,tmr:+$('gTmr').value}));prevLink();};
-uSel.onchange=()=>{fillSub();prevLink();};sSel.onchange=prevLink;fillSub();prevLink();
-const fmtT=s=>s>=60?Math.floor(s/60)+' minit'+(s%60?' '+s%60+' saat':''):s+' saat';
-const paceLabel=m=>(m.pace==='guru'?'Rentak guru':'Rentak murid')+' · '+((m.tmr??60)?'⏱ '+fmtT(m.tmr??60)+' setiap soalan':'tiada had masa');
+try{const p=JSON.parse(localStorage.getItem(LSP)||'{}');if(p.pace)$('gPace').value=p.pace;
+  if(p.tmr!=null){const v=typeof p.tmr==='number'?(p.tmr?'q'+p.tmr:'0'):String(p.tmr);if($('gTmr').querySelector(`option[value="${v}"]`))$('gTmr').value=v;}}catch(e){}
+paceTmr();
+$('gPace').onchange=$('gTmr').onchange=()=>{paceTmr();localStorage.setItem(LSP,JSON.stringify({pace:$('gPace').value,tmr:$('gTmr').value}));prevLink();};
+uSel.onchange=()=>{fillMod();fillSub();prevLink();};mSel.onchange=()=>{fillSub();prevLink();};sSel.onchange=prevLink;fillMod();fillSub();prevLink();
+const fmtT=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;return [h?h+' jam':'',m?m+' minit':'',r?r+' saat':''].filter(Boolean).join(' ')||'0 saat';};
+const paceLabel=m=>(m.pace==='guru'?'Rentak guru':'Rentak murid')+' · '+(m.tjum?'⏳ '+fmtT(m.tjum)+' keseluruhan':(m.tmr??60)?'⏱ '+fmtT(m.tmr??60)+' setiap soalan':'tiada had masa');
 const subLabel=(u,s)=>s==='all'?'Semua soalan':s==='UASA'?'Gaya UASA':((DATA[u]&&DATA[u].SUBS.find(x=>x[0]===s))||[s,s])[1];
+const modLabel=(u,md)=>DATA[u]&&modsOf(DATA[u]).length>1?'Modul '+(md||1)+' · ':'';
 
 /* ---------- senarai bilik terdahulu ---------- */
 const rooms=()=>{try{return JSON.parse(localStorage.getItem(LSR)||'[]');}catch(e){return [];}};
 function saveRooms(l){localStorage.setItem(LSR,JSON.stringify(l.slice(0,12)));}
 function drawRooms(){const l=rooms();$('gRoomsBox').hidden=!l.length;
-  $('gRooms').innerHTML=l.map(r=>`<button class="tbtn" data-k="${r.code}">Bilik ${r.code} · ${LAB} ${r.unit} · ${esc(subLabel(r.unit,r.sub))} · ${new Date(r.created).toLocaleDateString('ms-MY')}</button>`).join('');}
+  $('gRooms').innerHTML=l.map(r=>`<button class="tbtn" data-k="${r.code}">Bilik ${r.code} · ${LAB} ${r.unit} · ${modLabel(r.unit,r.mod)}${esc(subLabel(r.unit,r.sub))} · ${new Date(r.created).toLocaleDateString('ms-MY')}</button>`).join('');}
 $('gRooms').onclick=e=>{const b=e.target.closest('[data-k]');if(b)location.hash='bilik='+b.dataset.k;};
 
 /* ---------- pautan murid ---------- */
@@ -1888,10 +2443,11 @@ $('gStart').onclick=async()=>{
   try{await LIVE.ready();const u=+uSel.value,sub=sSel.value,D=DATA[u];
     let code;for(let i=0;i<8;i++){const c=String(10000+Math.floor(Math.random()*90000));if(!(await LIVE.get('rooms/'+c+'/meta'))){code=c;break;}}
     if(!code)throw new Error('Tidak dapat mencipta kod bilik. Cuba lagi.');
-    const n=D.Q.filter(q=>sub==='all'||q.s===sub).length;
-    const pace=$('gPace').value==='guru'?'guru':'murid',tmr=+$('gTmr').value||0;
-    await LIVE.set('rooms/'+code+'/meta',{owner:LIVE.uid,subj:SJ.kod,unit:u,sub,title:LAB+' '+u+': '+TITLES[u],n,state:'open',created:LIVE.ts(),pace,tmr,go:0,q:-1,qAt:0,rev:false});
-    saveRooms([{code,unit:u,sub,created:Date.now()}].concat(rooms().filter(r=>r.code!==code)));
+    const mod=+mSel.value||1;
+    const n=D.Q.filter(q=>modOf(q)===mod&&(sub==='all'||q.s===sub)).length;
+    const pace=$('gPace').value==='guru'?'guru':'murid',t=tmrOf($('gTmr').value),tmr=t.tmr,tjum=pace==='guru'?0:t.tjum;
+    await LIVE.set('rooms/'+code+'/meta',{owner:LIVE.uid,subj:SJ.kod,unit:u,mod,sub,title:LAB+' '+u+': '+TITLES[u],n,state:'open',created:LIVE.ts(),pace,tmr:tjum?0:tmr,tjum,go:0,q:-1,qAt:0,rev:false});
+    saveRooms([{code,unit:u,mod,sub,created:Date.now()}].concat(rooms().filter(r=>r.code!==code)));
     location.hash='bilik='+code;
   }catch(e){alert('Gagal mencipta sesi: '+(e.message||e));}
   b.disabled=false;b.textContent='▶ Mula sesi';
@@ -1912,7 +2468,7 @@ function open(code){
     unsub.push(LIVE.on('rooms/'+code+'/meta',m=>{
       if(!m){alert('Bilik '+code+' tidak wujud lagi.');saveRooms(rooms().filter(r=>r.code!==code));location.hash='';return;}
       meta=m;const mine=m.owner===LIVE.uid;
-      $('gTitle').textContent=m.title+' · '+subLabel(m.unit,m.sub)+' · '+m.n+' soalan · '+paceLabel(m)+(mine?'':' (bilik ini dicipta pada peranti lain: hanya boleh dipantau)');
+      $('gTitle').textContent=m.title+' · '+modLabel(m.unit,m.mod)+subLabel(m.unit,m.sub)+' · '+m.n+' soalan · '+paceLabel(m)+(mine?'':' (bilik ini dicipta pada peranti lain: hanya boleh dipantau)');
       const ended=m.state==='ended';$('gState').textContent=ended?'Ditamatkan':'Dibuka';$('gState').className='g-state '+(ended?'ended':'open');
       $('gLead').hidden=false;
       $('gStop').hidden=ended||!mine;$('gReopen').hidden=!ended||!mine;$('gDel').hidden=!mine;draw();}));
@@ -1958,7 +2514,7 @@ function top5Html(){const T=top5(),N=meta.n||0,M=["🥇","🥈","🥉"];
 
 /* ---------- rentak guru: panel soalan semasa ---------- */
 let leadKey='';
-const roomQ=()=>{const D=meta&&DATA[meta.unit];return D?D.Q.filter(q=>meta.sub==='all'||q.s===meta.sub):[];};
+const roomQ=()=>{const D=meta&&DATA[meta.unit];return D?D.Q.filter(q=>modOf(q)===(meta.mod||1)&&(meta.sub==='all'||q.s===meta.sub)):[];};
 const keyArr=q=>Array.isArray(q.a)?q.a:[q.a];
 const hash=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h;};
 const mix=(arr,seed)=>arr.map((v,i)=>[hash(seed+'|'+i+'|'+v),v]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);   /* susunan tetap, tidak mendedahkan jawapan */
@@ -2001,16 +2557,20 @@ function lead(){
 /* rentak murid: murid menunggu di lobi sehingga guru tekan "Mula kuiz" (meta.go); selepas itu setiap murid bergerak sendiri */
 const goAt=()=>typeof meta.go==='number'?meta.go:meta.go===0?0:(meta.created||1);   /* bilik lama tanpa go: sudah bermula */
 function leadMurid(box){
-  const go=goAt(),ended=meta.state==='ended',mine=meta.owner===LIVE.uid,L=list();
-  const key=['m',go?1:0,ended,mine].join('|');
+  const go=goAt(),ended=meta.state==='ended',mine=meta.owner===LIVE.uid,L=list(),TJ=meta.tjum||0;
+  const over=!!(TJ&&go&&LIVE.now()>=go+TJ*1000);
+  const key=['m',go?1:0,ended,mine,over].join('|');
   if(key!==leadKey){leadKey=key;
     const btn=mine&&!ended&&!go?`<button class="btn primary" data-l="mula">▶ Mula kuiz</button>`:'';
-    box.innerHTML=`<div class="ld-head"><h2>${ended?'Kuiz tamat':go?'Kuiz sedang berjalan':'Rentak murid: sedia untuk bermula'}</h2>
-        <span class="ld-tmr" id="ldTmr" title="Masa sejak kuiz dimulakan"></span><span class="ld-cnt" id="ldCnt"></span><span style="flex:1"></span>${btn}</div>
-      ${!go&&!ended?`<p class="g-note">Murid yang sudah masuk sedang menunggu. Tekan <b>▶ Mula kuiz</b> bila-bila masa, sama ada semua murid sudah masuk atau belum: murid yang masuk kemudian terus boleh menjawab.${(meta.tmr??60)?' Masa setiap soalan ('+fmtT(meta.tmr??60)+') hanya bermula selepas itu.':''}</p>`:''}`;}
+    box.innerHTML=`<div class="ld-head"><h2>${ended?'Kuiz tamat':over?'⏰ Masa tamat':go?'Kuiz sedang berjalan':'Rentak murid: sedia untuk bermula'}</h2>
+        <span class="ld-tmr" id="ldTmr" title="${TJ?'Baki masa kuiz (kira detik keseluruhan)':'Masa sejak kuiz dimulakan'}"></span><span class="ld-cnt" id="ldCnt"></span><span style="flex:1"></span>${btn}</div>
+      ${!go&&!ended?`<p class="g-note">Murid yang sudah masuk sedang menunggu. Tekan <b>▶ Mula kuiz</b> bila-bila masa, sama ada semua murid sudah masuk atau belum: murid yang masuk kemudian terus boleh menjawab.${TJ?' Kira detik keseluruhan <b>'+fmtT(TJ)+'</b> bermula apabila anda menekan Mula, sama bagi semua murid (murid yang lewat masuk mendapat baki masa sahaja). Apabila masa tamat, jawapan murid dihantar secara automatik.':(meta.tmr??60)?' Masa setiap soalan ('+fmtT(meta.tmr??60)+') hanya bermula selepas itu.':''}</p>`:over&&!ended?`<p class="g-note">Masa kuiz telah tamat: jawapan semua murid dihantar secara automatik. Tekan <b>Hentikan kuiz</b> untuk menutup bilik.</p>`:''}`;}
   const c=$('ldCnt'),t=$('ldTmr');
   if(c)c.innerHTML=go?`🏁 <b>${L.filter(p=>p.fin).length}</b> / ${L.length} murid selesai`:`👥 <b>${L.length}</b> murid menunggu`;
-  if(t){t.hidden=!go||ended;if(go&&!ended){const s=Math.max(0,Math.floor((LIVE.now()-go)/1000));t.textContent='⏱ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}}
+  const mmss=s=>(s>=3600?Math.floor(s/3600)+':'+String(Math.floor(s%3600/60)).padStart(2,'0'):Math.floor(s/60))+':'+String(s%60).padStart(2,'0');
+  if(t){t.hidden=!go||ended;if(go&&!ended){
+    if(TJ){const s=Math.max(0,Math.ceil((go+TJ*1000-LIVE.now())/1000));t.textContent='⏳ '+mmss(s);t.classList.toggle('low',s<=60);}
+    else{const s=Math.max(0,Math.floor((LIVE.now()-go)/1000));t.textContent='⏱ '+mmss(s);}}}
 }
 $('gLead').onclick=e=>{const b=e.target.closest('[data-l]');if(!b||!room)return;const a=b.dataset.l,M='rooms/'+room+'/meta',qi=leadQ();
   if(a==='big'){$('gLead').classList.toggle('big');b.textContent=$('gLead').classList.contains('big')?'✕ Kecilkan':'⛶ Besarkan';return;}
@@ -2038,7 +2598,7 @@ $('gCsv').onclick=()=>{if(!meta)return;const N=meta.n||0,L=list().sort((a,b)=>St
     typeof p.joined==='number'?new Date(p.joined).toLocaleString('ms-MY'):''].concat([...d.slice(0,N)].map(c=>c==='1'?'Betul':c==='x'?'Salah':'-'));});
   const csv='﻿'+[head].concat(rows).map(r=>r.map(q).join(',')).join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
-  a.download=`kuiz-langsung-${room}-bab${meta.unit}-${new Date().toISOString().slice(0,10)}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);};
+  a.download=`kuiz-langsung-${room}-bab${meta.unit}${(meta.mod||1)>1?'-modul'+meta.mod:''}-${new Date().toISOString().slice(0,10)}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);};
 /* paparan projektor */
 function proj(on){const pj=$('gProj');pj.hidden=!on;if(!on)return;const url=$('gLink').textContent;
   pj.innerHTML=`<div class="g-qr">${KodQR.svg(url)}</div><div><p class="pj-t">Imbas kod QR atau buka pautan, kemudian masukkan kod:</p><div class="pj-c">${esc(room)}</div><p class="pj-l">${esc(url)}</p><p class="pj-n"></p></div>`;draw();}
