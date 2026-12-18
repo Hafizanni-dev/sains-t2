@@ -2798,9 +2798,10 @@ function keyText(q){
   return '';}
 
 /* ---------- keadaan paparan ---------- */
+const SJ=window.__KL_SUBJEK||{};const LSK=(SJ.kod||location.pathname.split('/').slice(-3,-1).join('-'))+'-kl-analisis';
 const ui={tab:'soalan',sort:'salah',only:false,open:new Set(),murid:'',hide:false};
-try{Object.assign(ui,JSON.parse(localStorage.getItem('st2-kl-analisis')||'{}'),{open:new Set()});}catch(e){}
-const saveUi=()=>{try{localStorage.setItem('st2-kl-analisis',JSON.stringify({tab:ui.tab,sort:ui.sort,only:ui.only,hide:ui.hide}));}catch(e){}};
+try{Object.assign(ui,JSON.parse(localStorage.getItem(LSK)||'{}'),{open:new Set()});}catch(e){}
+const saveUi=()=>{try{localStorage.setItem(LSK,JSON.stringify({tab:ui.tab,sort:ui.sort,only:ui.only,hide:ui.hide}));}catch(e){}};
 let last={meta:null,players:{},Qs:[],room:''},sig='';
 const nm=(p,i)=>ui.hide?'Murid '+(i+1):esc(p.name);
 
@@ -2955,7 +2956,7 @@ function csv(){const {meta,players,Qs,room}=last;if(!meta)return;const C=compute
     st.avgT==null?'':Math.round(st.avgT),st.top?st.top.t:'',st.top?st.top.n:'',strip(keyText(st.q)),[...st.bad,...st.to].map(p=>p.name).join('; ')]);
   const out='﻿'+[head].concat(rows).map(r=>r.map(q).join(',')).join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/csv'}));
-  a.download=`analisis-kuizlah-${room}-bab${meta.unit}-${new Date().toISOString().slice(0,10)}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
+  a.download=`analisis-kuizlah-${room}-${(SJ.lab||'unit').toLowerCase()}${meta.unit}-${new Date().toISOString().slice(0,10)}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
 
 window.KLAnalisis={draw(meta,players,Qs,room){if(room!==last.room){ui.open.clear();ui.murid='';}last={meta,players:players||{},Qs:Qs||[],room};render();},compute};
 })();
