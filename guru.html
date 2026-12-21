@@ -626,6 +626,15 @@ a.btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:cent
   .an-cols{grid-template-columns:1fr}
 }
 
+/* anti-meniru (halaman murid semasa kuiz) */
+html.kl-lindung body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html.kl-lindung input,html.kl-lindung textarea{-webkit-user-select:text;user-select:text}
+html.kl-lindung img,html.kl-lindung svg{-webkit-user-drag:none;pointer-events:auto}
+@media print{html.kl-lindung body{display:none!important}}
+html.kl-cetak body{visibility:hidden}
+.lv-overlay.warn{background:color-mix(in srgb,#C8102E 30%,rgba(11,17,28,.82))}
+.g-st.tab{background:#FFF1D6;color:#8A4B00;font-weight:700}
+
 </style>
   <style>
 /* ================= KUIZLAH: halaman murid (soalan pilih / isi / padan / garis) ================= */
@@ -3094,7 +3103,8 @@ function draw(){
   const arrow=k=>sortBy===k?' ▾':'';
   $('gTable').innerHTML=`<thead><tr><th>#</th><th class="sort" data-s="nama">Nama${arrow('nama')}</th><th class="sort" data-s="skor">Betul${arrow('skor')}</th><th>Dijawab</th><th>Status</th><th>Soalan 1–${N}</th><th class="sort" data-s="masa">Aktiviti${arrow('masa')}</th><th></th></tr></thead><tbody>`+
     L.map((p,i)=>{const n=p.n||0,d=(p.d||'').padEnd(N,'0');
-      const st=p.fin?'<span class="g-st fin">Selesai ✓</span>':p.on===false?'<span class="g-st off">Terputus</span>':`<span class="g-st go">Menjawab S${p.cur||1}</span>`;
+      const st=(p.fin?'<span class="g-st fin">Selesai ✓</span>':p.on===false?'<span class="g-st off">Terputus</span>':`<span class="g-st go">Menjawab S${p.cur||1}</span>`)+
+        (p.tab?` <span class="g-st tab" title="Keluar dari tab kuiz ${p.tab} kali, jumlah ${fmtT(Math.round((p.tabMs||0)/1000))} di luar">⚠ Keluar tab ${p.tab}×</span>`:'');
       return `<tr class="${p.on===false&&!p.fin?'off':''}"><td>${i+1}</td><td class="nm" data-pid="${esc(p.pid)}" title="Lihat jawapan ${esc(p.name)}">${esc(p.name)}</td>
         <td><span class="g-bar"><i style="width:${N?n/N*100:0}%"></i></span><b>${n}</b> / ${N}</td><td>${p.a||0}</td><td>${st}</td>
         <td><span class="g-heat">${[...d.slice(0,N)].map((c,k)=>`<i class="${c==='1'?'k1':c==='x'?'kx':''}${!p.fin&&p.cur===k+1?' cur':''}" title="Soalan ${k+1}"></i>`).join('')}</span></td>
@@ -3193,8 +3203,8 @@ $('gCopy').onclick=()=>{const t=$('gLink').textContent;(navigator.clipboard?navi
 $('gAuto').checked=localStorage.getItem(LSA)==='1';$('gAuto').onchange=()=>{localStorage.setItem(LSA,$('gAuto').checked?'1':'0');draw();};
 $('gCsv').onclick=()=>{if(!meta)return;const N=meta.n||0,L=list().sort((a,b)=>String(a.name).localeCompare(b.name,'ms'));
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  const head=['Nama','Betul','Jumlah soalan','Peratus','Dijawab','Masa menjawab (saat)','Selesai','Masa masuk'].concat([...Array(N)].map((_,i)=>'S'+(i+1)));
-  const rows=L.map(p=>{const d=(p.d||'').padEnd(N,'0');return [p.name,p.n||0,N,N?Math.round((p.n||0)/N*100)+'%':'',p.a||0,Math.round((p.ms||0)/1000),p.fin?'Ya':'Tidak',
+  const head=['Nama','Betul','Jumlah soalan','Peratus','Dijawab','Masa menjawab (saat)','Selesai','Keluar tab (kali)','Masa di luar tab (saat)','Masa masuk'].concat([...Array(N)].map((_,i)=>'S'+(i+1)));
+  const rows=L.map(p=>{const d=(p.d||'').padEnd(N,'0');return [p.name,p.n||0,N,N?Math.round((p.n||0)/N*100)+'%':'',p.a||0,Math.round((p.ms||0)/1000),p.fin?'Ya':'Tidak',p.tab||0,Math.round((p.tabMs||0)/1000),
     typeof p.joined==='number'?new Date(p.joined).toLocaleString('ms-MY'):''].concat([...d.slice(0,N)].map(c=>c==='1'?'Betul':c==='x'?'Salah':'-'));});
   const csv='﻿'+[head].concat(rows).map(r=>r.map(q).join(',')).join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));

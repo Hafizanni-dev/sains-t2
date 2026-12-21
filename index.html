@@ -626,6 +626,15 @@ a.btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:cent
   .an-cols{grid-template-columns:1fr}
 }
 
+/* anti-meniru (halaman murid semasa kuiz) */
+html.kl-lindung body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html.kl-lindung input,html.kl-lindung textarea{-webkit-user-select:text;user-select:text}
+html.kl-lindung img,html.kl-lindung svg{-webkit-user-drag:none;pointer-events:auto}
+@media print{html.kl-lindung body{display:none!important}}
+html.kl-cetak body{visibility:hidden}
+.lv-overlay.warn{background:color-mix(in srgb,#C8102E 30%,rgba(11,17,28,.82))}
+.g-st.tab{background:#FFF1D6;color:#8A4B00;font-weight:700}
+
 </style>
   <style>
 /* ================= KUIZLAH: halaman murid (soalan pilih / isi / padan / garis) ================= */
@@ -915,6 +924,9 @@ window.LIVE={
             supaya pemuat + enjin kuiz memuat soalan yang betul. Jika belum, papar skrin "Masuk kuiz".
    Fasa 2 (DOMContentLoaded): hantar kemajuan ke rooms/{kod}/players/{pid}; dengar rooms/{kod}/meta – jika guru
             menamatkan kuiz, kuiz dikunci dan markah dipaparkan.
+   Anti-meniru: klik kanan / salin / potong / tampal / pilih teks / seret / cetak dihalang semasa kuiz. Halaman web tidak boleh
+            menghalang murid membuka tab lain, jadi setiap kali murid keluar dari tab kuiz ia dikira (tab = kali, tabMs = jumlah ms
+            di luar), murid diberi amaran, dan guru melihatnya dalam jadual pemantauan.
    Data murid: {name, n (betul), tot, a (dijawab), cur, att, subs, fin, d ('1' betul · 'x' dicuba · '0' belum, setiap soalan),
                r (JSON jawapan sebenar + saat setiap soalan, untuk analisis guru), t, joined, on} */
 (function(){
@@ -987,11 +999,38 @@ function start(){
     document.getElementById('lvNo').onclick=closeOverlay;
     document.getElementById('lvYes').onclick=()=>{localStorage.removeItem(LS);goto('');};};
   let locked=false,last='';
+  /* ---------- anti-meniru ---------- */
+  const TK=LS+'-tab-'+sess.code+'-'+sess.pid;let TB={n:0,ms:0,out:0};try{Object.assign(TB,JSON.parse(localStorage.getItem(TK)||'{}'));}catch(e){}
+  const saveTB=()=>localStorage.setItem(TK,JSON.stringify(TB));
+  const active=()=>!locked&&!document.querySelector('.kl-wait')&&!(window.QUIZ&&snapshot().fin);   /* lobi / menunggu guru: tidak dikira */
+  /* halaman dimuat semula dalam masa < 4 s selepas "keluar" = muat semula, bukan keluar tab */
+  if(TB.out){const gap=Date.now()-TB.out;TB.out=0;if(gap>4000){TB.n++;TB.ms+=gap;}saveTB();}
+  function goOut(){if(TB.out||!active())return;TB.out=Date.now();saveTB();}
+  function comeBack(){if(!TB.out||document.hidden||!document.hasFocus())return;const gap=Date.now()-TB.out;TB.out=0;
+    if(gap<800){saveTB();return;}   /* terlalu singkat (cth. papan kekunci telefon) */
+    TB.n++;TB.ms+=gap;saveTB();report(true);
+    if(!locked)overlay(`<div class="lv-logo">⚠️</div><h2>Anda keluar dari kuiz</h2>
+      <p>Anda telah meninggalkan halaman kuiz <b>${TB.n} kali</b>. Guru dapat melihat perkara ini.</p>
+      <p class="lv-sub">Jangan buka tab, aplikasi atau tetingkap lain semasa menjawab.</p>
+      <div class="lv-act"><button class="btn primary" id="lvBack">Teruskan menjawab</button></div>`,'warn');
+    const b=document.getElementById('lvBack');if(b){b.onclick=closeOverlay;b.focus();}}
+  document.addEventListener('visibilitychange',()=>document.hidden?goOut():comeBack());
+  window.addEventListener('blur',()=>setTimeout(()=>{if(!document.hasFocus())goOut();},300));
+  window.addEventListener('focus',comeBack);
+  document.documentElement.classList.add('kl-lindung');
+  const typing=t=>t&&t.closest&&t.closest('input,textarea,[contenteditable="true"]');
+  const stop=e=>{e.preventDefault();e.stopPropagation();return false;};
+  ['contextmenu','copy','cut','paste','dragstart','drop'].forEach(ev=>document.addEventListener(ev,stop,true));
+  document.addEventListener('selectstart',e=>{if(!typing(e.target))stop(e);},true);
+  document.addEventListener('keydown',e=>{const k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey;
+    if(k==='f12'||(c&&['c','x','v','a','p','s','u'].includes(k)&&!(typing(e.target)&&k==='a'))||(c&&e.shiftKey&&['i','j','c'].includes(k)))stop(e);},true);
+  window.addEventListener('beforeprint',()=>document.documentElement.classList.add('kl-cetak'));
+  window.addEventListener('afterprint',()=>document.documentElement.classList.remove('kl-cetak'));
   function snapshot(){const S=window.QUIZ.state(),N=Q.length;let n=0,a=0,att=0,d='';
     for(let i=0;i<N;i++){const ok=!!S.done[i],tr=ok||(S.att[i]||0)>0;if(ok)n++;if(tr)a++;att+=S.att[i]||0;d+=ok?'1':tr?'x':'0';}
     /* Kuizlah: satu percubaan setiap soalan → selesai apabila semua soalan dijawab */
     /* r: jawapan sebenar setiap soalan untuk analisis guru, JSON [[jawapan kanonik, saat, masa tamat?],…] (null = belum) */
-    return {name:sess.name,n,a,tot:N,cur:S.cur+1,att,subs:S.subs||0,ms:S.ms||0,fin:N>0&&(S.res?a===N:n===N),d,r:JSON.stringify(S.resp||[])};}
+    return {name:sess.name,n,a,tot:N,cur:S.cur+1,att,subs:S.subs||0,ms:S.ms||0,fin:N>0&&(S.res?a===N:n===N),d,r:JSON.stringify(S.resp||[]),tab:TB.n,tabMs:TB.ms};}
   let tm=0;function report(force){if(locked)return;clearTimeout(tm);tm=setTimeout(()=>{const s=snapshot(),j=JSON.stringify(s);
     if(!force&&j===last)return;last=j;s.t=LIVE.ts();LIVE.update(me,s).catch(e=>console.warn(e));},force?0:500);}
   document.addEventListener('kuiz:progress',()=>report());
