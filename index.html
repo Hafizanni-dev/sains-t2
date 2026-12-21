@@ -931,12 +931,14 @@ window.LIVE={
             menghalang murid membuka tab lain, jadi setiap kali murid keluar dari tab kuiz ia dikira (tab = kali, tabMs = jumlah ms
             di luar), murid diberi amaran, dan guru melihatnya dalam jadual pemantauan.
             Tindakan (meta.tabAct, pilihan guru): 0 = amaran sahaja · 1 = soalan semasa dibatalkan (dikira salah) ·
-            2 = dibatalkan + kuiz dikunci selepas meta.tabMax kali keluar (kunci kekal walaupun dimuat semula).
+            2 = dibatalkan + murid DISEKAT selepas meta.tabMax (3) kali keluar: soalan belum dijawab dikira salah, sekatan kekal
+                walaupun dimuat semula, dan murid tidak boleh masuk semula ke bilik itu dari peranti yang sama (walaupun dengan nama lain):
+                localStorage st2-langsung-sekat-{kod} + rekod pemain {kunci:true} bagi uid peranti ini.
             meta.kocok = susunan soalan dikocok bagi setiap murid (rentak murid).
    Data murid: {name, n (betul), tot, a (dijawab), cur, att, subs, fin, d ('1' betul · 'x' dicuba · '0' belum, setiap soalan),
                r (JSON jawapan sebenar + saat setiap soalan, untuk analisis guru), t, joined, on} */
 (function(){
-const LS='st2-langsung-sesi';const SJ=window.__KL_SUBJEK;
+const LS='st2-langsung-sesi',BAN='st2-langsung-sekat-';const SJ=window.__KL_SUBJEK;
 document.documentElement.classList.add('murid');
 if(new URLSearchParams(location.search).has('pratonton'))return;   /* pratonton guru: tiada bilik, tiada penghantaran */
 let sess=null;try{sess=JSON.parse(localStorage.getItem(LS)||'null');}catch(e){}
@@ -979,6 +981,10 @@ function joinScreen(msg){
       if(!meta)throw new Error('Kod bilik '+c+' tidak dijumpai. Semak semula kod.');
       if((meta.subj||'mt3')!==SJ.kod)throw new Error('Kod bilik '+c+' bukan untuk kuiz '+SJ.nama+'. Semak semula kod.');
       if(meta.state==='ended')throw new Error('Kuiz ini telah ditamatkan oleh guru.');
+      /* disekat (keluar tab melebihi had) → tidak boleh masuk semula dengan nama apa pun dari peranti ini */
+      let ban=!!localStorage.getItem(BAN+c);
+      if(!ban){const pl=await LIVE.get('rooms/'+c+'/players')||{};ban=Object.entries(pl).some(([k,v])=>k.startsWith(LIVE.uid+'_')&&v&&v.kunci);}
+      if(ban){localStorage.setItem(BAN+c,'1');throw new Error('Anda telah disekat daripada kuiz ini kerana keluar dari halaman kuiz 3 kali. Hubungi guru anda.');}
       /* nama yang sama pada peranti yang sama → sambung semula sebagai murid yang sama */
       const same=old&&old.code===c&&old.name.toLowerCase()===nm.toLowerCase()&&old.pid.startsWith(LIVE.uid);
       const pid=same?old.pid:LIVE.uid+'_'+Math.random().toString(36).slice(2,8);
@@ -1012,12 +1018,12 @@ function start(){
   const active=()=>!locked&&!document.querySelector('.kl-wait')&&!(window.QUIZ&&snapshot().fin);   /* lobi / menunggu guru: tidak dikira */
   /* halaman dimuat semula dalam masa < 4 s selepas "keluar" = muat semula, bukan keluar tab */
   const ACT=sess.tabAct||0,MAX=sess.tabMax||0;
-  /* tindakan selepas murid kembali: batalkan soalan semasa / kunci kuiz. Pulangkan teks untuk amaran. */
+  /* tindakan selepas murid kembali: batalkan soalan semasa / sekat murid. Pulangkan teks untuk amaran. */
   function hukum(){let t='';
     if(ACT>=1&&window.QUIZ&&QUIZ.batal){const k=QUIZ.batal();if(k)t=`<p><b>Soalan ${k} dibatalkan</b> dan dikira salah.</p>`;}
-    if(ACT>=2&&MAX&&TB.n>=MAX){TB.kunci=1;saveTB();if(window.QUIZ&&QUIZ.kunci)QUIZ.kunci();report(true);
-      lock(`Kuiz anda dikunci kerana anda keluar dari halaman kuiz ${TB.n} kali. Soalan yang belum dijawab dikira salah.`,false,true);return null;}
-    if(ACT>=2&&MAX)t+=`<p class="lv-sub">Baki peluang: <b>${MAX-TB.n} kali lagi</b> sebelum kuiz dikunci.</p>`;
+    if(ACT>=2&&MAX&&TB.n>=MAX){TB.kunci=1;saveTB();localStorage.setItem(BAN+sess.code,'1');if(window.QUIZ&&QUIZ.kunci)QUIZ.kunci();report(true);
+      lock(`Anda telah disekat daripada menjawab kuiz ini kerana keluar dari halaman kuiz ${TB.n} kali. Soalan yang belum dijawab dikira salah.`,false,true);return null;}
+    if(ACT>=2&&MAX)t+=`<p class="lv-sub">Baki peluang: <b>${MAX-TB.n} kali lagi</b> sebelum anda <b>disekat</b> daripada kuiz ini.</p>`;
     return t;}
   let pend=0;   /* keluar yang dikesan semasa halaman dimuat semula: hukum selepas kuiz sedia */
   if(TB.out){const gap=Date.now()-TB.out;TB.out=0;if(gap>4000){TB.n++;TB.ms+=gap;pend=1;}saveTB();}
@@ -1061,7 +1067,7 @@ function start(){
       if(pace!==(sess.pace||'murid')||tmr!==(sess.tmr??60)||tjum!==(sess.tjum||0)||tabAct!==(sess.tabAct||0)||tabMax!==(sess.tabMax||0)||kocok!==!!sess.kocok){Object.assign(sess,{pace,tmr,tjum,tabAct,tabMax,kocok});localStorage.setItem(LS,JSON.stringify(sess));location.reload();return;}
       if(pace==='guru'&&window.QUIZ.setGuru)window.QUIZ.setGuru(m);
       if(pace==='murid'&&window.QUIZ.setGo)window.QUIZ.setGo(m.go!==0,m.go);   /* go:0 = guru belum tekan Mula; tiada go (bilik lama) = terus mula */
-      if(TB.kunci){if(!locked)lock(`Kuiz anda dikunci kerana anda keluar dari halaman kuiz ${TB.n} kali.`,false,true);}
+      if(TB.kunci){if(!locked)lock(`Anda telah disekat daripada menjawab kuiz ini kerana keluar dari halaman kuiz ${TB.n} kali.`,false,true);}
       else if(m.state==='ended')lock('Guru telah menamatkan kuiz.');else if(locked){locked=false;closeOverlay();}
       if(pend&&!TB.kunci){pend=0;setTimeout(()=>{const extra=hukum();report(true);if(extra===null||locked)return;
         overlay(`<div class="lv-logo">⚠️</div><h2>Anda keluar dari kuiz</h2><p>Anda telah meninggalkan halaman kuiz <b>${TB.n} kali</b>. Guru dapat melihat perkara ini.</p>${extra}
@@ -1071,7 +1077,7 @@ function start(){
     <div class="lv-act"><button class="btn primary" onclick="location.reload()">Cuba lagi</button></div>`);});
   function lock(why,gone,kunci){const s=snapshot();locked=true;
     if(!gone)LIVE.update(me,Object.assign(s,{t:LIVE.ts()})).catch(()=>{});
-    overlay(`<div class="lv-logo">${kunci?'🔒':s.fin?'🏆':'🏁'}</div><h2>${kunci?'Kuiz dikunci':'Kuiz tamat'}</h2><p>${esc(why)}</p>
+    overlay(`<div class="lv-logo">${kunci?'⛔':s.fin?'🏆':'🏁'}</div><h2>${kunci?'Anda disekat':'Kuiz tamat'}</h2><p>${esc(why)}</p>
       <div class="lv-big">${s.n}<small> / ${s.tot}</small></div><p class="lv-sub">soalan betul · ${esc(sess.name)}</p>
       <div class="lv-act"><button class="btn primary" id="lvDone">Selesai</button></div>`,'end');
     document.getElementById('lvDone').onclick=()=>{localStorage.removeItem(LS);goto('');};}
@@ -2816,7 +2822,7 @@ let G={q:-1,qAt:0,rev:false},gReady=false;
 let GO=PREVIEW?true:null;   /* rentak murid: true selepas guru tekan "Mula kuiz" (meta.go), null = belum tahu */
 let GOAT=0;                 /* cap masa pelayan meta.go (untuk TJUM) */
 const fmtT=s=>s>=60?Math.floor(s/60)+' minit'+(s%60?' '+s%60+' saat':''):s+' saat';
-const tabDesc=()=>TAB.act?'<br><b class="kl-amaran">⚠ Jangan keluar dari halaman kuiz.</b> Soalan yang sedang dijawab akan dibatalkan dan dikira salah'+(TAB.act>=2&&TAB.max?', dan kuiz dikunci selepas <b>'+TAB.max+' kali</b> keluar.':'.'):'';
+const tabDesc=()=>TAB.act?'<br><b class="kl-amaran">⚠ Jangan keluar dari halaman kuiz.</b> Soalan yang sedang dijawab akan dibatalkan dan dikira salah'+(TAB.act>=2&&TAB.max?', dan anda akan <b>disekat</b> daripada kuiz ini selepas <b>'+TAB.max+' kali</b> keluar.':'.'):'';
 const masaDesc=()=>tabDesc()+(TJUM?' Kuiz ini ada masa keseluruhan <b>'+fmtT(TJUM)+'</b> (kira detik bermula apabila guru menekan Mula).':TMR?' Setiap soalan ada masa <b>'+fmtT(TMR)+'</b>.':'');
 function endAt(){if(!TJUM)return null;const st=GOAT>0?GOAT:S.st0;return st?st+TJUM*1000:null;}
 const clockAll=()=>GOAT>0?now():Date.now();
@@ -3040,10 +3046,10 @@ function drawDots(){const nav=$('#klDots');if(!nav)return;
   const c=nav.querySelector('.cur');if(c&&c.scrollIntoView)c.scrollIntoView({block:'nearest',inline:'center'});}
 function updateScore(){const n=S.res.filter((r,i)=>r===1&&revealed(i)).length,a=S.res.filter(r=>r!=null).length,el=$('#klScore');if(el)el.innerHTML=`<b>${n}</b> betul · ${a}/${N} dijawab`;}
 function drawResult(){const n=S.res.filter(r=>r===1).length,p=Math.round(n/N*100);const star=p>=90?'⭐⭐⭐':p>=70?'⭐⭐':p>=40?'⭐':'';
-  main().innerHTML=`<article class="kl-card kl-hasil"><div class="lv-logo">${S.kunci?'🔒':S.over?'⏰':p>=70?'🏆':'🏁'}</div><h2>${S.kunci?'Kuiz dikunci kerana anda keluar dari halaman kuiz terlalu kerap.':S.over?'Masa tamat! Jawapan anda telah dihantar.':'Tahniah, anda telah menjawab semua soalan!'}</h2>
+  main().innerHTML=`<article class="kl-card kl-hasil"><div class="lv-logo">${S.kunci?'⛔':S.over?'⏰':p>=70?'🏆':'🏁'}</div><h2>${S.kunci?'Anda disekat daripada kuiz ini kerana keluar dari halaman kuiz 3 kali.':S.over?'Masa tamat! Jawapan anda telah dihantar.':'Tahniah, anda telah menjawab semua soalan!'}</h2>
     <div class="lv-big">${n}<small> / ${N}</small></div><p class="lv-sub">soalan betul (${p}%) ${star}</p>
     <p>${p>=90?'Cemerlang!':p>=70?'Bagus! Teruskan usaha.':p>=40?'Baik. Semak semula soalan yang salah.':'Jangan putus asa. Minta bantuan guru dan cuba lagi.'}</p>
-    <ol class="kl-list">${ORD.map(i=>[Q[i],i]).map(([q,i])=>`<li class="${S.res[i]?'ok':'bad'}"><button data-i="${i}"><span>${S.bt[i]?'🚫':S.kx[i]?'🔒':S.res[i]?'✓':'✗'}</span> ${q.q.replace(/<[^>]+>/g,'').slice(0,70)}${q.q.replace(/<[^>]+>/g,'').length>70?'…':''}</button></li>`).join('')}</ol>
+    <ol class="kl-list">${ORD.map(i=>[Q[i],i]).map(([q,i])=>`<li class="${S.res[i]?'ok':'bad'}"><button data-i="${i}"><span>${S.bt[i]?'🚫':S.kx[i]?'⛔':S.res[i]?'✓':'✗'}</span> ${q.q.replace(/<[^>]+>/g,'').slice(0,70)}${q.q.replace(/<[^>]+>/g,'').length>70?'…':''}</button></li>`).join('')}</ol>
     <p class="lv-sub">Tekan soalan untuk melihat semula jawapan. Tunggu arahan guru.</p></article>`;
   main().querySelectorAll('.kl-list [data-i]').forEach(b=>b.onclick=()=>{S.cur=+b.dataset.i;S.view='';save();render();scrollTop();});}
 

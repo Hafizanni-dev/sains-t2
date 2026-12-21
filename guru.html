@@ -858,9 +858,7 @@ svg.klv{width:100%;height:auto;color:var(--ink);font-family:var(--body)}
         <label>Jika murid keluar tab<select id="gTab">
             <option value="0">Amaran sahaja</option>
             <option value="1">Batalkan soalan semasa</option>
-            <option value="2:2">Batalkan soalan + kunci kuiz selepas 2 kali</option>
-            <option value="2:3" selected>Batalkan soalan + kunci kuiz selepas 3 kali</option>
-            <option value="2:5">Batalkan soalan + kunci kuiz selepas 5 kali</option>
+            <option value="2:3" selected>Batalkan soalan + sekat murid selepas 3 kali</option>
           </select></label>
         <label class="g-chk g-kocok" title="Setiap murid mendapat susunan soalan yang berbeza (rentak murid sahaja)"><input type="checkbox" id="gKocok" checked><span>Kocok susunan soalan</span></label>
         <a class="btn" id="gPrev" target="_blank" rel="noopener"
@@ -2934,7 +2932,7 @@ function muridTab(C,Qs){
     ${help.length?`<p class="an-tip">🆘 Murid yang mungkin perlukan bantuan (&lt;50% betul): ${help.map(x=>`<button class="tbtn" data-murid="${esc(x.pid)}">${nm(x,x.ix)}</button>`).join(' ')}</p>`:''}
     ${p.hasR?'':'<p class="g-note">Murid ini masuk sebelum analisis diaktifkan: hanya betul/salah dipaparkan.</p>'}
     <table class="g-table an-mt"><thead><tr><th>#</th><th>Soalan</th><th>Keputusan</th><th>Jawapan murid</th><th>Jawapan betul</th><th>Masa</th></tr></thead><tbody>`+
-    Qs.map((q,qi)=>{const d=(p.d||'')[qi],r=p.R[qi],res=d==='1'?'<span class="g-st fin">✓ Betul</span>':d==='x'?(r&&r[3]===2?'<span class="g-st bad">🔒 Dikunci (keluar tab)</span>':r&&r[3]?'<span class="g-st bad">🚫 Dibatalkan (keluar tab)</span>':r&&r[2]?'<span class="g-st bad">⏰ Masa tamat</span>':'<span class="g-st bad">✗ Salah</span>'):'<span class="g-st off">Belum</span>';
+    Qs.map((q,qi)=>{const d=(p.d||'')[qi],r=p.R[qi],res=d==='1'?'<span class="g-st fin">✓ Betul</span>':d==='x'?(r&&r[3]===2?'<span class="g-st bad">⛔ Disekat (keluar tab)</span>':r&&r[3]?'<span class="g-st bad">🚫 Dibatalkan (keluar tab)</span>':r&&r[2]?'<span class="g-st bad">⏰ Masa tamat</span>':'<span class="g-st bad">✗ Salah</span>'):'<span class="g-st off">Belum</span>';
       return `<tr class="${d==='1'?'ok':d==='x'?'bad':''}"><td>${qi+1}</td><td class="an-wrap"><small class="an-meta">${esc(q.s)}</small> ${esc(cut(strip(q.q),90))}</td><td>${res}</td>
         <td class="an-wrap">${r?ansText(q,r[0]):d==='x'||d==='1'?'<i class="an-none">–</i>':''}</td><td class="an-wrap">${d==='1'?'':keyText(q)}</td><td>${r?fmtS(r[1]):''}</td></tr>`;}).join('')+'</tbody></table>';}
 
@@ -3045,7 +3043,7 @@ $('gPace').onchange=$('gTmr').onchange=$('gTab').onchange=$('gKocok').onchange=(
 uSel.onchange=()=>{fillMod();fillSub();prevLink();};mSel.onchange=()=>{fillSub();prevLink();};fillMod();fillSub();prevLink();
 const fmtT=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;return [h?h+' jam':'',m?m+' minit':'',r?r+' saat':''].filter(Boolean).join(' ')||'0 saat';};
 const paceLabel=m=>(m.pace==='guru'?'Rentak guru':'Rentak murid')+' · '+(m.tjum?'⏳ '+fmtT(m.tjum)+' keseluruhan':(m.tmr??60)?'⏱ '+fmtT(m.tmr??60)+' setiap soalan':'tiada had masa')+
-  (m.kocok?' · 🔀 soalan dikocok':'')+' · '+(m.tabAct>=2?'🔒 keluar tab: batal soalan, kunci selepas '+m.tabMax+' kali':m.tabAct===1?'🚫 keluar tab: batal soalan':'⚠ keluar tab: amaran sahaja');
+  (m.kocok?' · 🔀 soalan dikocok':'')+' · '+(m.tabAct>=2?'⛔ keluar tab: batal soalan, sekat selepas '+m.tabMax+' kali':m.tabAct===1?'🚫 keluar tab: batal soalan':'⚠ keluar tab: amaran sahaja');
 const subLabel=(u,s)=>{s=s||'all';if(s==='all')return 'Semua soalan';const p=String(s).split(',');
   if(p.length>1)return 'Subtopik '+p.join(', ');return s==='UASA'?'Gaya UASA':((DATA[u]&&DATA[u].SUBS.find(x=>x[0]===s))||[s,s])[1];};
 const modLabel=(u,md)=>DATA[u]&&modsOf(DATA[u]).length>1?'Modul '+(md||1)+' · ':'';
@@ -3120,7 +3118,7 @@ function draw(){
   const arrow=k=>sortBy===k?' ▾':'';
   $('gTable').innerHTML=`<thead><tr><th>#</th><th class="sort" data-s="nama">Nama${arrow('nama')}</th><th class="sort" data-s="skor">Betul${arrow('skor')}</th><th>Dijawab</th><th>Status</th><th>Soalan 1–${N}</th><th class="sort" data-s="masa">Aktiviti${arrow('masa')}</th><th></th></tr></thead><tbody>`+
     L.map((p,i)=>{const n=p.n||0,d=(p.d||'').padEnd(N,'0');
-      const st=(p.kunci?'<span class="g-st bad">🔒 Dikunci</span>':p.fin?'<span class="g-st fin">Selesai ✓</span>':p.on===false?'<span class="g-st off">Terputus</span>':`<span class="g-st go">Menjawab S${p.cur||1}</span>`)+
+      const st=(p.kunci?'<span class="g-st bad" title="Keluar dari halaman kuiz 3 kali: tidak boleh menjawab atau masuk semula dari peranti yang sama">⛔ Disekat</span>':p.fin?'<span class="g-st fin">Selesai ✓</span>':p.on===false?'<span class="g-st off">Terputus</span>':`<span class="g-st go">Menjawab S${p.cur||1}</span>`)+
         (p.tab?` <span class="g-st tab" title="Keluar dari tab kuiz ${p.tab} kali, jumlah ${fmtT(Math.round((p.tabMs||0)/1000))} di luar${p.bt?' · '+p.bt+' soalan dibatalkan':''}">⚠ Keluar tab ${p.tab}×${p.bt?' · 🚫 '+p.bt:''}</span>`:'');
       return `<tr class="${p.on===false&&!p.fin?'off':''}"><td>${i+1}</td><td class="nm" data-pid="${esc(p.pid)}" title="Lihat jawapan ${esc(p.name)}">${esc(p.name)}</td>
         <td><span class="g-bar"><i style="width:${N?n/N*100:0}%"></i></span><b>${n}</b> / ${N}</td><td>${p.a||0}</td><td>${st}</td>
@@ -3220,7 +3218,7 @@ $('gCopy').onclick=()=>{const t=$('gLink').textContent;(navigator.clipboard?navi
 $('gAuto').checked=localStorage.getItem(LSA)==='1';$('gAuto').onchange=()=>{localStorage.setItem(LSA,$('gAuto').checked?'1':'0');draw();};
 $('gCsv').onclick=()=>{if(!meta)return;const N=meta.n||0,L=list().sort((a,b)=>String(a.name).localeCompare(b.name,'ms'));
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  const head=['Nama','Betul','Jumlah soalan','Peratus','Dijawab','Masa menjawab (saat)','Selesai','Keluar tab (kali)','Masa di luar tab (saat)','Soalan dibatalkan','Dikunci','Masa masuk'].concat([...Array(N)].map((_,i)=>'S'+(i+1)));
+  const head=['Nama','Betul','Jumlah soalan','Peratus','Dijawab','Masa menjawab (saat)','Selesai','Keluar tab (kali)','Masa di luar tab (saat)','Soalan dibatalkan','Disekat','Masa masuk'].concat([...Array(N)].map((_,i)=>'S'+(i+1)));
   const rows=L.map(p=>{const d=(p.d||'').padEnd(N,'0');return [p.name,p.n||0,N,N?Math.round((p.n||0)/N*100)+'%':'',p.a||0,Math.round((p.ms||0)/1000),p.fin?'Ya':'Tidak',p.tab||0,Math.round((p.tabMs||0)/1000),p.bt||0,p.kunci?'Ya':'Tidak',
     typeof p.joined==='number'?new Date(p.joined).toLocaleString('ms-MY'):''].concat([...d.slice(0,N)].map(c=>c==='1'?'Betul':c==='x'?'Salah':'-'));});
   const csv='﻿'+[head].concat(rows).map(r=>r.map(q).join(',')).join('\r\n');
