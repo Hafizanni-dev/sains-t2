@@ -450,6 +450,18 @@ html.murid .top{flex-wrap:wrap}
 .g-row label{display:flex;flex-direction:column;gap:.25rem;font-size:.85rem;font-weight:700}
 .g-row select{font:inherit;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);padding:.3rem .6rem;min-width:240px}
 .g-note{font-size:.85rem;color:var(--muted);margin:.5rem 0 0}
+/* pilih soalan: kotak semak subtopik (satu baris penuh) */
+.g-subs{flex:1 1 100%;border:0;margin:0;padding:0;min-width:0}
+.g-subs legend{font-size:.85rem;font-weight:700;padding:0;margin-bottom:.35rem}
+.g-subs-list{display:flex;flex-wrap:wrap;gap:.5rem}
+.g-row label.g-chk{flex-direction:row;align-items:center;gap:.5rem;font-weight:600;font-size:.9rem;min-height:40px;padding:.35rem .75rem;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);cursor:pointer;user-select:none;transition:border-color .15s,background-color .15s}
+.g-chk input{width:18px;height:18px;margin:0;accent-color:#2E7BE6;cursor:pointer;flex:none}
+.g-chk small{font-size:.78rem;font-weight:700;color:var(--muted);background:var(--surface,#fff);border:1px solid var(--line);border-radius:999px;padding:.05rem .5rem;font-variant-numeric:tabular-nums}
+.g-chk:has(input:checked){border-color:#2E7BE6;background:color-mix(in srgb,#2E7BE6 10%,var(--surface-2))}
+.g-chk:has(input:focus-visible){outline:2px solid #2E7BE6;outline-offset:2px}
+.g-chk-all{font-weight:700!important}
+a.btn.off{opacity:.45;pointer-events:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
 .g-warn{font-size:.85rem;background:#FFF4CC;color:#6B4E00;border:1px solid #E0A100;border-radius:12px;padding:.6rem .8rem;margin:0}
 .g-rooms{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
 .g-sess{display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:center}
@@ -502,7 +514,7 @@ html.murid .top{flex-wrap:wrap}
 .g-proj .pj-c{font-family:var(--display);font-size:clamp(3rem,11vw,9rem);font-weight:700;letter-spacing:.12em;line-height:1}
 .g-proj .pj-l{font-size:clamp(.9rem,1.6vw,1.4rem);opacity:.9;word-break:break-all;max-width:40vw}
 .g-proj .pj-n{font-size:clamp(1rem,2vw,1.6rem);margin-top:1rem}
-@media (max-width:700px){.g-sess{grid-template-columns:1fr;justify-items:center;text-align:center}.g-row select{min-width:0;width:100%}.g-row label{flex:1 1 100%}}
+@media (max-width:700px){.g-sess{grid-template-columns:1fr;justify-items:center;text-align:center}.g-row select{min-width:0;width:100%}.g-row label{flex:1 1 100%}.g-row label.g-chk{flex:1 1 auto}}
 a.btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:.35rem}
 
 /* rentak guru: panel soalan semasa (halaman guru) */
@@ -2713,7 +2725,8 @@ const sub=window.__LIVE_SUB||P.get('sub')||'all';
 const mod=Math.max(1,Math.round(+(window.__LIVE_MOD||P.get('modul')||1))||1);
 const SJ=window.__KL_SUBJEK||{lab:'Bab',titles:{}},TITLES=SJ.titles,LAB=SJ.lab;
 const D=(window.__KL||{})[unit];
-const Q=D?D.Q.filter(q=>(q.m||1)===mod&&(sub==='all'||q.s===sub)):[];
+const SUBSET=sub==='all'?null:String(sub).split(',');   /* sub boleh jadi beberapa subtopik: '2.1,2.3' */
+const Q=D?D.Q.filter(q=>(q.m||1)===mod&&(!SUBSET||SUBSET.includes(q.s))):[];
 window.Q=Q;const N=Q.length;
 if(unit)document.title='Kuizlah – '+LAB+' '+unit+': '+(TITLES[unit]||'');
 const $=s=>document.querySelector(s);
@@ -2990,7 +3003,7 @@ function previewBar(){const bar=document.createElement('div');bar.className='kl-
   const subs=D?D.SUBS.filter(([v])=>MQ.some(q=>q.s===v)):[];
   bar.innerHTML=`<b>👁 Pratonton guru</b><span>Jawapan tidak dihantar.</span>
     ${mods.length>1?`<select id="klPMod" aria-label="Modul">${mods.map(m=>`<option value="${m}"${m===mod?' selected':''}>Modul ${m}</option>`).join('')}</select>`:''}
-    <select id="klPSub" aria-label="Subtopik"><option value="all">Semua soalan (${MQ.length})</option>${subs.map(([v,l])=>`<option value="${v}"${v===sub?' selected':''}>${esc(l)} (${MQ.filter(q=>q.s===v).length})</option>`).join('')}</select>
+    <select id="klPSub" aria-label="Subtopik"><option value="all">Semua soalan (${MQ.length})</option>${SUBSET&&SUBSET.length>1?`<option value="${esc(sub)}" selected>Subtopik ${esc(SUBSET.join(', '))} (${N})</option>`:''}${subs.map(([v,l])=>`<option value="${v}"${v===sub?' selected':''}>${esc(l)} (${MQ.filter(q=>q.s===v).length})</option>`).join('')}</select>
     <button class="tbtn" id="klPReset">↺ Mula semula</button>`;
   document.querySelector('.kl-app').prepend(bar);
   bar.querySelector('#klPSub').onchange=e=>{P.set('sub',e.target.value);location.search=P.toString();};

@@ -450,6 +450,18 @@ html.murid .top{flex-wrap:wrap}
 .g-row label{display:flex;flex-direction:column;gap:.25rem;font-size:.85rem;font-weight:700}
 .g-row select{font:inherit;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);padding:.3rem .6rem;min-width:240px}
 .g-note{font-size:.85rem;color:var(--muted);margin:.5rem 0 0}
+/* pilih soalan: kotak semak subtopik (satu baris penuh) */
+.g-subs{flex:1 1 100%;border:0;margin:0;padding:0;min-width:0}
+.g-subs legend{font-size:.85rem;font-weight:700;padding:0;margin-bottom:.35rem}
+.g-subs-list{display:flex;flex-wrap:wrap;gap:.5rem}
+.g-row label.g-chk{flex-direction:row;align-items:center;gap:.5rem;font-weight:600;font-size:.9rem;min-height:40px;padding:.35rem .75rem;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);cursor:pointer;user-select:none;transition:border-color .15s,background-color .15s}
+.g-chk input{width:18px;height:18px;margin:0;accent-color:#2E7BE6;cursor:pointer;flex:none}
+.g-chk small{font-size:.78rem;font-weight:700;color:var(--muted);background:var(--surface,#fff);border:1px solid var(--line);border-radius:999px;padding:.05rem .5rem;font-variant-numeric:tabular-nums}
+.g-chk:has(input:checked){border-color:#2E7BE6;background:color-mix(in srgb,#2E7BE6 10%,var(--surface-2))}
+.g-chk:has(input:focus-visible){outline:2px solid #2E7BE6;outline-offset:2px}
+.g-chk-all{font-weight:700!important}
+a.btn.off{opacity:.45;pointer-events:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
 .g-warn{font-size:.85rem;background:#FFF4CC;color:#6B4E00;border:1px solid #E0A100;border-radius:12px;padding:.6rem .8rem;margin:0}
 .g-rooms{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
 .g-sess{display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:center}
@@ -502,7 +514,7 @@ html.murid .top{flex-wrap:wrap}
 .g-proj .pj-c{font-family:var(--display);font-size:clamp(3rem,11vw,9rem);font-weight:700;letter-spacing:.12em;line-height:1}
 .g-proj .pj-l{font-size:clamp(.9rem,1.6vw,1.4rem);opacity:.9;word-break:break-all;max-width:40vw}
 .g-proj .pj-n{font-size:clamp(1rem,2vw,1.6rem);margin-top:1rem}
-@media (max-width:700px){.g-sess{grid-template-columns:1fr;justify-items:center;text-align:center}.g-row select{min-width:0;width:100%}.g-row label{flex:1 1 100%}}
+@media (max-width:700px){.g-sess{grid-template-columns:1fr;justify-items:center;text-align:center}.g-row select{min-width:0;width:100%}.g-row label{flex:1 1 100%}.g-row label.g-chk{flex:1 1 auto}}
 a.btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:.35rem}
 
 /* rentak guru: panel soalan semasa (halaman guru) */
@@ -804,7 +816,7 @@ svg.klv{width:100%;height:auto;color:var(--ink);font-family:var(--body)}
       <div class="g-row">
         <label>Bab<select id="gUnit"></select></label>
         <label id="gModBox">Modul<select id="gMod"></select></label>
-        <label>Soalan<select id="gSub"></select></label>
+        <fieldset class="g-subs" id="gSub"><legend>Soalan</legend><div class="g-subs-list" id="gSubList"></div></fieldset>
         <label>Rentak<select id="gPace">
             <option value="murid">Rentak murid (murid bergerak sendiri)</option>
             <option value="guru">Rentak guru (guru memimpin soalan)</option>
@@ -835,14 +847,6 @@ svg.klv{width:100%;height:auto;color:var(--ink);font-family:var(--body)}
           title="Lihat dan cuba soalan seperti murid (jawapan tidak dihantar)">👁 Pratonton soalan</a>
         <button class="btn primary" id="gStart">▶ Mula sesi</button>
       </div>
-      <p class="g-note">Murid mengimbas kod QR (atau buka pautan dan taip kod bilik), tulis nama, kemudian menjawab
-        soalan kuiz baharu (aneka pilihan, isi jawapan, padankan dan gariskan), berbeza daripada latihan drag &amp;
-        drop. Setiap soalan dijawab sekali sahaja. <b>Rentak murid:</b> murid menjawab mengikut kelajuan sendiri.
-        <b>Rentak guru:</b> anda memaparkan soalan satu demi satu dan semua murid menjawab soalan yang sama serentak.
-        <b>Pemasa:</b> pilih masa tetap bagi setiap soalan (30 saat hingga 3 minit), atau <b>kira detik keseluruhan</b>
-        (contoh 30 minit) yang bermula apabila anda menekan Mula kuiz: apabila masa tamat, jawapan semua murid dihantar
-        secara automatik (rentak murid sahaja). <b>Modul 1–5:</b> set soalan berbeza bagi bab yang sama. Anda boleh
-        memantau kemajuan dan menamatkan kuiz pada bila-bila masa.</p>
       <p class="g-warn" id="gDemo" hidden><b>Mod demo:</b> Firebase belum ditetapkan, jadi murid hanya boleh disambung
         dalam <b>pelayar yang sama</b> (buka pautan murid dalam tab lain untuk mencuba). Untuk kegunaan kelas sebenar,
         isi <b>js/firebase-config.js</b>.</p>
@@ -2987,12 +2991,24 @@ const modsOf=D=>[...new Set(D.Q.map(modOf))].sort((a,b)=>a-b);
 function fillMod(){const D=DATA[+uSel.value];if(!D)return;const ms=modsOf(D),cur=+mSel.value||1;
   mSel.innerHTML=ms.map(m=>`<option value="${m}">Modul ${m} (${D.Q.filter(q=>modOf(q)===m).length} soalan)</option>`).join('');
   mSel.value=String(ms.includes(cur)?cur:ms[0]);$('gModBox').hidden=ms.length<2;}
-function fillSub(){const D=DATA[+uSel.value];if(!D)return;const md=+mSel.value||1,MQ=D.Q.filter(q=>modOf(q)===md),c=s=>MQ.filter(q=>s==='all'||q.s===s).length;
-  sSel.innerHTML=`<option value="all">Semua soalan (${MQ.length})</option>`+D.SUBS.map(([v,l])=>c(v)?`<option value="${v}">${esc(l)} (${c(v)})</option>`:'').join('')+
-    (c('UASA')?`<option value="UASA">Gaya UASA (${c('UASA')})</option>`:'');}
+/* Soalan: kotak semak "Semua soalan" + satu bagi setiap subtopik. Nilai sub = 'all' atau senarai subtopik dipisah koma ('2.1,2.3'). */
+const inSub=(sub,q)=>!sub||sub==='all'||String(sub).split(',').includes(q.s);
+const subList=$('gSubList');
+function fillSub(){const D=DATA[+uSel.value];if(!D)return;const md=+mSel.value||1,MQ=D.Q.filter(q=>modOf(q)===md),c=s=>MQ.filter(q=>q.s===s).length;
+  const subs=D.SUBS.filter(([v])=>c(v)).concat(c('UASA')?[['UASA','Gaya UASA']]:[]);
+  const box=(v,l,n,all)=>`<label class="g-chk${all?' g-chk-all':''}"><input type="checkbox" ${all?'data-all':'data-s="'+v+'"'} checked><span>${esc(l)}</span><small>${n}</small></label>`;
+  subList.innerHTML=box('all','Semua soalan',MQ.length,true)+subs.map(([v,l])=>box(v,l,c(v))).join('');
+  syncSub();}
+const subBoxes=()=>[...subList.querySelectorAll('input[data-s]')];
+function subVal(){const b=subBoxes(),on=b.filter(x=>x.checked).map(x=>x.dataset.s);return on.length===b.length?'all':on.join(',');}
+function subCount(){const D=DATA[+uSel.value],md=+mSel.value||1,s=subVal();return D&&s?D.Q.filter(q=>modOf(q)===md&&inSub(s,q)).length:0;}
+function syncSub(){const b=subBoxes(),n=b.filter(x=>x.checked).length,all=subList.querySelector('[data-all]');
+  all.checked=n===b.length;all.indeterminate=n>0&&n<b.length;all.closest('label').querySelector('small').textContent=n===b.length||!n?(DATA[+uSel.value].Q.filter(q=>modOf(q)===(+mSel.value||1)).length):subCount()+' dipilih';
+  const st=$('gStart'),pv=$('gPrev'),none=!n;st.disabled=none;st.title=none?'Pilih sekurang-kurangnya satu subtopik':'';pv.classList.toggle('off',none);pv.setAttribute('aria-disabled',none);}
+subList.onchange=e=>{const t=e.target;if(t.hasAttribute('data-all'))subBoxes().forEach(x=>x.checked=t.checked);syncSub();prevLink();};
 /* Pemasa: 'qN' = N saat setiap soalan · 'jN' = kira detik keseluruhan N saat (rentak murid) · '0' = tiada */
 const tmrOf=v=>{v=String(v);if(v[0]==='j')return {tmr:0,tjum:+v.slice(1)||0};if(v[0]==='q')return {tmr:+v.slice(1)||0,tjum:0};return {tmr:+v||0,tjum:0};};
-function prevLink(){const t=tmrOf($('gTmr').value);$('gPrev').href=new URL(window.__MURID_REL||'index.html',location.href).href+'?pratonton='+uSel.value+'&modul='+(mSel.value||1)+'&sub='+encodeURIComponent(sSel.value)+'&masa='+t.tmr+'&jum='+t.tjum;}
+function prevLink(){const t=tmrOf($('gTmr').value);$('gPrev').href=new URL(window.__MURID_REL||'index.html',location.href).href+'?pratonton='+uSel.value+'&modul='+(mSel.value||1)+'&sub='+encodeURIComponent(subVal())+'&masa='+t.tmr+'&jum='+t.tjum;}
 function paceTmr(){const guru=$('gPace').value==='guru',s=$('gTmr');
   s.querySelectorAll('option[value^="j"]').forEach(o=>o.disabled=guru);
   if(guru&&s.value[0]==='j')s.value='q60';}
@@ -3001,10 +3017,11 @@ try{const p=JSON.parse(localStorage.getItem(LSP)||'{}');if(p.pace)$('gPace').val
   if(p.tmr!=null){const v=typeof p.tmr==='number'?(p.tmr?'q'+p.tmr:'0'):String(p.tmr);if($('gTmr').querySelector(`option[value="${v}"]`))$('gTmr').value=v;}}catch(e){}
 paceTmr();
 $('gPace').onchange=$('gTmr').onchange=()=>{paceTmr();localStorage.setItem(LSP,JSON.stringify({pace:$('gPace').value,tmr:$('gTmr').value}));prevLink();};
-uSel.onchange=()=>{fillMod();fillSub();prevLink();};mSel.onchange=()=>{fillSub();prevLink();};sSel.onchange=prevLink;fillMod();fillSub();prevLink();
+uSel.onchange=()=>{fillMod();fillSub();prevLink();};mSel.onchange=()=>{fillSub();prevLink();};fillMod();fillSub();prevLink();
 const fmtT=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;return [h?h+' jam':'',m?m+' minit':'',r?r+' saat':''].filter(Boolean).join(' ')||'0 saat';};
 const paceLabel=m=>(m.pace==='guru'?'Rentak guru':'Rentak murid')+' · '+(m.tjum?'⏳ '+fmtT(m.tjum)+' keseluruhan':(m.tmr??60)?'⏱ '+fmtT(m.tmr??60)+' setiap soalan':'tiada had masa');
-const subLabel=(u,s)=>s==='all'?'Semua soalan':s==='UASA'?'Gaya UASA':((DATA[u]&&DATA[u].SUBS.find(x=>x[0]===s))||[s,s])[1];
+const subLabel=(u,s)=>{s=s||'all';if(s==='all')return 'Semua soalan';const p=String(s).split(',');
+  if(p.length>1)return 'Subtopik '+p.join(', ');return s==='UASA'?'Gaya UASA':((DATA[u]&&DATA[u].SUBS.find(x=>x[0]===s))||[s,s])[1];};
 const modLabel=(u,md)=>DATA[u]&&modsOf(DATA[u]).length>1?'Modul '+(md||1)+' · ':'';
 
 /* ---------- senarai bilik terdahulu ---------- */
@@ -3023,17 +3040,17 @@ function muridUrl(code){
 /* ---------- mula sesi ---------- */
 $('gStart').onclick=async()=>{
   const b=$('gStart');b.disabled=true;b.textContent='Mencipta bilik…';
-  try{await LIVE.ready();const u=+uSel.value,sub=sSel.value,D=DATA[u];
+  try{await LIVE.ready();const u=+uSel.value,sub=subVal(),D=DATA[u];if(!sub)throw new Error('Pilih sekurang-kurangnya satu subtopik.');
     let code;for(let i=0;i<8;i++){const c=String(10000+Math.floor(Math.random()*90000));if(!(await LIVE.get('rooms/'+c+'/meta'))){code=c;break;}}
     if(!code)throw new Error('Tidak dapat mencipta kod bilik. Cuba lagi.');
     const mod=+mSel.value||1;
-    const n=D.Q.filter(q=>modOf(q)===mod&&(sub==='all'||q.s===sub)).length;
+    const n=D.Q.filter(q=>modOf(q)===mod&&inSub(sub,q)).length;
     const pace=$('gPace').value==='guru'?'guru':'murid',t=tmrOf($('gTmr').value),tmr=t.tmr,tjum=pace==='guru'?0:t.tjum;
     await LIVE.set('rooms/'+code+'/meta',{owner:LIVE.uid,subj:SJ.kod,unit:u,mod,sub,title:LAB+' '+u+': '+TITLES[u],n,state:'open',created:LIVE.ts(),pace,tmr:tjum?0:tmr,tjum,go:0,q:-1,qAt:0,rev:false});
     saveRooms([{code,unit:u,mod,sub,created:Date.now()}].concat(rooms().filter(r=>r.code!==code)));
     location.hash='bilik='+code;
   }catch(e){alert('Gagal mencipta sesi: '+(e.message||e));}
-  b.disabled=false;b.textContent='▶ Mula sesi';
+  b.disabled=false;b.textContent='▶ Mula sesi';syncSub();
 };
 $('gNew').onclick=()=>{location.hash='';};
 
@@ -3097,7 +3114,7 @@ function top5Html(){const T=top5(),N=meta.n||0,M=["🥇","🥈","🥉"];
 
 /* ---------- rentak guru: panel soalan semasa ---------- */
 let leadKey='';
-const roomQ=()=>{const D=meta&&DATA[meta.unit];return D?D.Q.filter(q=>modOf(q)===(meta.mod||1)&&(meta.sub==='all'||q.s===meta.sub)):[];};
+const roomQ=()=>{const D=meta&&DATA[meta.unit];return D?D.Q.filter(q=>modOf(q)===(meta.mod||1)&&inSub(meta.sub,q)):[];};
 const keyArr=q=>Array.isArray(q.a)?q.a:[q.a];
 const hash=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h;};
 const mix=(arr,seed)=>arr.map((v,i)=>[hash(seed+'|'+i+'|'+v),v]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);   /* susunan tetap, tidak mendedahkan jawapan */
